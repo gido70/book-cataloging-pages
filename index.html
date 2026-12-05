@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts-amiri.css"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="منصة فهرسة الكتب العربية من تصوير الصفحات إلى مراجعة التسجيلة وتصديرها"><title>فهرسة الكتاب من A إلى Z</title><link rel="stylesheet" href="studio.css?v=4"><script src="./ocr-tesseract.min.js"></script><script defer src="studio-model.js?v=2"></script><script defer src="studio.js?v=4"></script></head>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts-amiri.css"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="منصة فهرسة الكتب العربية من تصوير الصفحات إلى مراجعة التسجيلة وتصديرها"><title>فهرسة الكتاب من A إلى Z</title><link rel="stylesheet" href="studio.css?v=5"><script src="./ocr-tesseract.min.js"></script><script defer src="studio-model.js?v=2"></script><script defer src="auto-model.js"></script><script defer src="auto-run.js"></script><script defer src="studio.js?v=5"></script></head>
 <body>
 <header class="top"><div class="frame top-inner"><div class="identity"><span class="seal" aria-hidden="true">ف</span><div><strong>منصة فهرسة الكتاب</strong><span>الوكيل الذكي للمكتبات</span></div></div><nav aria-label="التنقل"><a href="#studio">مساحة العمل</a><a href="#workflow">مراحل الفهرسة</a><a href="review.html">المثال التدريبي</a></nav></div></header>
 <main class="frame">
@@ -7,21 +7,21 @@
 <section id="studio" class="studio" aria-labelledby="studio-title">
 <div class="studio-heading"><div><h2 id="studio-title">مساحة العمل</h2><p id="record-id" class="muted"></p></div><button id="new-case" class="quiet" type="button">كتاب جديد</button></div>
 <nav class="phase-nav" aria-label="مراحل العمل" id="phase-nav">
-<button type="button" data-phase="intake" aria-controls="intake">الصور والقراءة</button><button type="button" data-phase="search" aria-controls="search">البحث والمطابقة</button><button type="button" data-phase="metadata" aria-controls="metadata">البيانات والفهرسة</button><button type="button" data-phase="quality" aria-controls="quality">المراجعة والاعتماد</button><button type="button" data-phase="exports" aria-controls="exports">التصدير والأرشفة</button>
+<button type="button" data-phase="intake" aria-controls="intake">الصور والقراءة</button><button type="button" data-phase="quality" aria-controls="quality">المراجعة والاعتماد</button><button type="button" data-phase="exports" aria-controls="exports">التصدير والأرشفة</button>
 </nav>
 <section id="intake" class="panel phase">
 <div class="panel-heading"><div><h3>صوّر صفحات الكتاب</h3><p>على الهاتف أو التابلت، اضغط «التقط صورة» تحت كل صفحة. يمكنك أيضًا اختيار صورة محفوظة.</p></div><span class="phase-range">01–03</span></div>
 <details class="guidance workflow-brief"><summary>كيف تعمل الفهرسة؟</summary><ol>
 <li>تصوّر صفحة العنوان، ثم الغلاف وظهر صفحة العنوان. يحتفظ المتصفح بالصور أثناء الجلسة.</li>
-<li>يقرأ المحرّك الصور داخل المتصفح. تختار النص المقروء لإضافته إلى الحقل وتراجعه مقابل الصورة.</li>
-<li>تبحث عن تسجيلة للطبعة نفسها، وتقارن بياناتها وتربط الحقول بالشواهد.</li>
-<li>تعتمد المسوّدة بعد مراجعتها، ثم تنزّل التسجيلة بالصيغ المطلوبة.</li>
+<li>اضغط «ابدأ الفهرسة الآلية». يقرأ الموقع الصور ويبحث في مصادره الموصولة.</li>
+<li>راجع الحقول المعلّقة باللون الأحمر في لوحة التسجيلة، وافتح الشاهد عند الحاجة.</li>
+<li>اعتمد المسوّدة ونزّل التسجيلة بالصيغ المطلوبة.</li>
 </ol></details><details class="guidance"><summary>كيف أصوّر كل صفحة؟</summary><ol><li>ضع الكتاب على سطح مستوٍ، وصوّر بإضاءة موزّعة من دون انعكاس.</li><li>امسك الهاتف بموازاة الصفحة، وأظهر الحواف الأربع والنص كاملاً. لكل صفحة صورة مستقلة.</li><li>الغلاف يميّز الكتاب. صفحة العنوان هي الشاهد الرئيس للعنوان والمسؤولية. ظهرها غالبًا يحمل بيانات النشر وISBN.</li><li>كبّر الصورة وتحقق من وضوح الحروف والأرقام قبل تشغيل القراءة. إذا لم تتوفر صفحة، سجّل مصدرًا بديلًا عند المراجعة.</li></ol></details>
 <div class="image-grid" id="image-grid"></div>
-<div class="row controls"><button type="button" class="primary" id="run-ocr">قراءة الصور العربية والإنجليزية</button><span class="muted">تُقرأ الصور آليًا في المتصفح. بعد القراءة يمكنك اختيار النص من الصورة وإضافته إلى الحقل مباشرة.</span></div>
+<div class="row controls"><button type="button" class="primary" id="run-ocr">ابدأ الفهرسة الآلية</button><span class="muted">يقرأ الموقع الصور ويبحث في المصادر الموصولة ثم يفتح لوحة المراجعة.</span></div>
 <p id="ocr-status" class="status" role="status"></p>
-<div class="subsection"><h4>مفاتيح البحث من الكتاب</h4><div class="fields two" id="identity-fields"></div><p class="status" id="isbn-status" role="status"></p></div>
-<div class="row"><button type="button" data-next="search" class="primary">الانتقال إلى البحث</button></div>
+<div class="subsection" hidden><h4>مفاتيح البحث من الكتاب</h4><div class="fields two" id="identity-fields"></div><p class="status" id="isbn-status" role="status"></p></div>
+<div class="row"><button type="button" data-next="search" class="quiet">أدوات البحث اليدوي عند الحاجة</button></div>
 </section>
 <section id="search" class="panel phase" hidden>
 <div class="panel-heading"><div><h3>ابحث وطابق الطبعة</h3><p>قارن العنوان والمؤلف والسنة والشكل. قد تصف بعض النتائج العمل أو طبعة أخرى.</p></div><span class="phase-range">04–05</span></div>
@@ -39,6 +39,7 @@
 </section>
 <section id="quality" class="panel phase" hidden>
 <div class="panel-heading"><div><h3>راجع المسوّدة واعتمدها</h3><p>افحص البيانات والمؤشرات والشواهد. التصدير يظل معلّقًا حتى اعتماد المفهرس للمسوّدة الحالية.</p></div><span class="phase-range">16–17</span></div>
+<div id="auto-review" class="auto-review" hidden></div>
 <div class="quality-grid"><div><h4>نتيجة فحص الاتساق</h4><ul id="validation"></ul><label>اسم المفهرس<input data-key="reviewer" autocomplete="name"></label><label class="checkbox"><input id="accept-warnings" type="checkbox"> راجعت الأدلة وأقرّ بالملاحظات الاختيارية الظاهرة</label><button id="approve-record" class="primary" type="button">اعتماد التسجيلة</button><p id="approval-status" role="status" class="status"></p></div><div><h4>معاينة <bdi>MARC 21</bdi></h4><pre id="preview" dir="ltr" tabindex="0"></pre></div></div>
 
 <div class="row"><button type="button" data-next="exports" class="primary">الانتقال إلى التصدير</button></div>

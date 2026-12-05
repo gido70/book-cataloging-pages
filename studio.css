@@ -34,3 +34,16 @@ input::file-selector-button{font:inherit}
   .phase-nav button{flex:1 1 8rem}
   .image-card img{height:clamp(10rem,50vw,17rem)}
 }
+
+.auto-review{display:grid;gap:.75rem;margin-bottom:1.25rem}
+.auto-review h3{margin-top:.5rem}
+.auto-review h4{margin-bottom:.22rem}
+.review-field,.match-review,.auto-review>details{padding:.8rem 1rem;border:1px solid var(--rule);border-radius:.68rem;background:#f7faf7;overflow-wrap:anywhere}
+.review-alert{background:#fff7f5;border-inline-start:.28rem solid #a83226}
+.review-alert>h4,.review-alert>p:first-of-type{color:#89291e}
+.review-option{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .65rem;padding:.48rem 0;border-bottom:1px solid var(--rule)}
+.review-option strong,.review-option span{flex:1 1 16rem}
+.review-field form{margin-top:.6rem}
+.auto-review summary{font-weight:bold}
+.auto-review button{min-height:2.6rem}
+.auto-review>details .review-field{margin-top:.5rem}
