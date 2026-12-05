@@ -1,0 +1,55 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts-amiri.css"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="منصة فهرسة الكتب العربية من تصوير الصفحات إلى مراجعة التسجيلة وتصديرها"><title>فهرسة الكتاب من A إلى Z</title><link rel="stylesheet" href="studio.css?v=4"><script src="./ocr-tesseract.min.js"></script><script defer src="studio-model.js?v=2"></script><script defer src="studio.js?v=4"></script></head>
+<body>
+<header class="top"><div class="frame top-inner"><div class="identity"><span class="seal" aria-hidden="true">ف</span><div><strong>منصة فهرسة الكتاب</strong><span>الوكيل الذكي للمكتبات</span></div></div><nav aria-label="التنقل"><a href="#studio">مساحة العمل</a><a href="#workflow">مراحل الفهرسة</a><a href="review.html">المثال التدريبي</a></nav></div></header>
+<main class="frame">
+<section class="hero"><div><p class="hero-kicker"><bdi>A → Z</bdi> · أتمتة الفهرسة الببليوغرافية</p><h1>من صورة الكتاب<br>إلى تسجيلة قابلة للاعتماد</h1><p>صوّر الصفحات، راجع النص والأدلة، ثم اعتمد بيانات الكتاب وصدّرها بصيغ <bdi>MARC 21</bdi> و<bdi>BIBFRAME</bdi> و<bdi>CSV</bdi>.</p><a class="button light" href="#studio">ابدأ فهرسة كتاب</a></div>
+<div class="hero-book" aria-hidden="true"><div class="book-spine"></div><div class="book-content"><div class="book-rule"></div><span>فهرسة الكتاب</span><bdi>A — Z</bdi><div class="book-rule short"></div></div></div></section>
+<section id="studio" class="studio" aria-labelledby="studio-title">
+<div class="studio-heading"><div><h2 id="studio-title">مساحة العمل</h2><p id="record-id" class="muted"></p></div><button id="new-case" class="quiet" type="button">كتاب جديد</button></div>
+<nav class="phase-nav" aria-label="مراحل العمل" id="phase-nav">
+<button type="button" data-phase="intake" aria-controls="intake">الصور والقراءة</button><button type="button" data-phase="search" aria-controls="search">البحث والمطابقة</button><button type="button" data-phase="metadata" aria-controls="metadata">البيانات والفهرسة</button><button type="button" data-phase="quality" aria-controls="quality">المراجعة والاعتماد</button><button type="button" data-phase="exports" aria-controls="exports">التصدير والأرشفة</button>
+</nav>
+<section id="intake" class="panel phase">
+<div class="panel-heading"><div><h3>صوّر صفحات الكتاب</h3><p>على الهاتف أو التابلت، اضغط «التقط صورة» تحت كل صفحة. يمكنك أيضًا اختيار صورة محفوظة.</p></div><span class="phase-range">01–03</span></div>
+<details class="guidance workflow-brief"><summary>كيف تعمل الفهرسة؟</summary><ol>
+<li>تصوّر صفحة العنوان، ثم الغلاف وظهر صفحة العنوان. يحتفظ المتصفح بالصور أثناء الجلسة.</li>
+<li>يقرأ المحرّك الصور داخل المتصفح. تختار النص المقروء لإضافته إلى الحقل وتراجعه مقابل الصورة.</li>
+<li>تبحث عن تسجيلة للطبعة نفسها، وتقارن بياناتها وتربط الحقول بالشواهد.</li>
+<li>تعتمد المسوّدة بعد مراجعتها، ثم تنزّل التسجيلة بالصيغ المطلوبة.</li>
+</ol></details><details class="guidance"><summary>كيف أصوّر كل صفحة؟</summary><ol><li>ضع الكتاب على سطح مستوٍ، وصوّر بإضاءة موزّعة من دون انعكاس.</li><li>امسك الهاتف بموازاة الصفحة، وأظهر الحواف الأربع والنص كاملاً. لكل صفحة صورة مستقلة.</li><li>الغلاف يميّز الكتاب. صفحة العنوان هي الشاهد الرئيس للعنوان والمسؤولية. ظهرها غالبًا يحمل بيانات النشر وISBN.</li><li>كبّر الصورة وتحقق من وضوح الحروف والأرقام قبل تشغيل القراءة. إذا لم تتوفر صفحة، سجّل مصدرًا بديلًا عند المراجعة.</li></ol></details>
+<div class="image-grid" id="image-grid"></div>
+<div class="row controls"><button type="button" class="primary" id="run-ocr">قراءة الصور العربية والإنجليزية</button><span class="muted">تُقرأ الصور آليًا في المتصفح. بعد القراءة يمكنك اختيار النص من الصورة وإضافته إلى الحقل مباشرة.</span></div>
+<p id="ocr-status" class="status" role="status"></p>
+<div class="subsection"><h4>مفاتيح البحث من الكتاب</h4><div class="fields two" id="identity-fields"></div><p class="status" id="isbn-status" role="status"></p></div>
+<div class="row"><button type="button" data-next="search" class="primary">الانتقال إلى البحث</button></div>
+</section>
+<section id="search" class="panel phase" hidden>
+<div class="panel-heading"><div><h3>ابحث وطابق الطبعة</h3><p>قارن العنوان والمؤلف والسنة والشكل. قد تصف بعض النتائج العمل أو طبعة أخرى.</p></div><span class="phase-range">04–05</span></div>
+<div class="row"><button id="search-books" type="button" class="primary">البحث في Open Library</button><span id="search-status" role="status" class="muted"></span></div>
+<div id="results" class="result-list"></div>
+<details class="guidance"><summary>البحث في فهارس أخرى وإضافة شاهد</summary><p class="links"><a href="https://www.loc.gov/" target="_blank" rel="noopener noreferrer">مكتبة الكونغرس</a><a href="https://www.bl.uk/" target="_blank" rel="noopener noreferrer">المكتبة البريطانية</a><a href="https://search.worldcat.org/" target="_blank" rel="noopener noreferrer">WorldCat</a><a href="https://www.aruc.org/" target="_blank" rel="noopener noreferrer">الفهرس العربي الموحد</a></p><p class="muted">افتح الفهرس وابحث بالعنوان والمؤلف، ثم أضف رابط التسجيلة وبياناتها هنا.</p><form id="source-form" class="fields two"><label>اسم المصدر<input name="label" required></label><label>رابط التسجيلة<input name="url" type="url" required dir="ltr"></label><label class="wide">ملاحظة المطابقة<textarea name="note" rows="2" required></textarea></label><button type="submit">إضافة شاهد</button></form></details>
+<div class="subsection"><label>قرار المطابقة أو التصنيف الببليوغرافي<select data-key="match"><option value="">اختر قرارًا</option><option>طبعة مطابقة موثقة</option><option>طبعة مختلفة أو تجسيد مختلف</option><option>فهرسة أصلية بعد البحث</option></select></label><label>تعليل القرار<textarea data-key="matchNote" rows="2"></textarea></label><ul id="sources"></ul></div>
+<div class="row"><button type="button" data-next="metadata" class="primary">الانتقال إلى بيانات الفهرسة</button></div>
+</section>
+<section id="metadata" class="panel phase" hidden>
+<div class="panel-heading"><div><h3>حرّر بيانات الفهرسة</h3><p>انقل البيانات المثبتة من الصور والسجلات. دوّن الشاهد مع الملاحظات وقرارات التصنيف.</p></div><span class="phase-range">06–15</span></div>
+<div id="metadata-groups"></div>
+<div class="subsection"><h4>إسناد البيانات إلى الشواهد</h4><div class="fields two" id="evidence-fields"></div><p class="muted">اختر شاهد كل مجموعة من الصور أو السجلات التي أضفتها.</p></div>
+<div class="row"><button type="button" data-next="quality" class="primary">الانتقال إلى المراجعة</button></div>
+</section>
+<section id="quality" class="panel phase" hidden>
+<div class="panel-heading"><div><h3>راجع المسوّدة واعتمدها</h3><p>افحص البيانات والمؤشرات والشواهد. التصدير يظل معلّقًا حتى اعتماد المفهرس للمسوّدة الحالية.</p></div><span class="phase-range">16–17</span></div>
+<div class="quality-grid"><div><h4>نتيجة فحص الاتساق</h4><ul id="validation"></ul><label>اسم المفهرس<input data-key="reviewer" autocomplete="name"></label><label class="checkbox"><input id="accept-warnings" type="checkbox"> راجعت الأدلة وأقرّ بالملاحظات الاختيارية الظاهرة</label><button id="approve-record" class="primary" type="button">اعتماد التسجيلة</button><p id="approval-status" role="status" class="status"></p></div><div><h4>معاينة <bdi>MARC 21</bdi></h4><pre id="preview" dir="ltr" tabindex="0"></pre></div></div>
+
+<div class="row"><button type="button" data-next="exports" class="primary">الانتقال إلى التصدير</button></div>
+</section>
+<section id="exports" class="panel phase" hidden>
+<div class="panel-heading"><div><h3>نزّل التسجيلة وأدلتها</h3><p id="export-status" role="status"></p></div><span class="phase-range">18</span></div>
+<div class="export-grid"><button data-export="marc" type="button"><bdi>MARC 21 · .mrk</bdi><span>تسجيلة UTF‑8 بصيغة نصية</span></button><button data-export="bibframe" type="button"><bdi>BIBFRAME · .jsonld</bdi><span>بيانات مترابطة أساسية</span></button><button data-export="csv" type="button"><bdi>CSV · .csv</bdi><span>الحقول والقيم في جدول</span></button><button data-export="audit" type="button"><bdi>JSON · .json</bdi><span>الأدلة وقرار الاعتماد</span></button></div>
+<p class="muted">تُحفظ المسوّدة النصية في هذا المتصفح. يمكن تنزيل سجل التدقيق بعد الاعتماد للاحتفاظ به خارجه.</p>
+</section>
+</section>
+<section id="workflow" class="workflow" aria-labelledby="workflow-title"><div class="studio-heading"><div><h2 id="workflow-title">مراحل فهرسة الكتاب</h2><p>خريطة العمل من الاستلام إلى الأرشفة.</p></div><a class="quiet button" href="workflow-guide.html">فتح الإندكس المفصل</a></div><ol id="workflow-list" class="workflow-grid"></ol></section>
+</main>
+<footer class="frame footer">مشروع الوكيل الذكي للمكتبات · فهرسة الكتب العربية</footer>
+</body></html>

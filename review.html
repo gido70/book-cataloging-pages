@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><link rel="stylesheet" href="fonts-amiri.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعة التسجيلة | نموذج الفهرسة</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="fixture.js"></script>
+<script defer src="model.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="top"><div class="shell brand"><span class="brand-icon" aria-hidden="true">م</span><strong>مراجعة التسجيلة</strong><span class="mode">نموذج تدريبي</span></div></header>
+<main class="shell">
+  <section class="intro" aria-labelledby="book-title">
+    <div><p class="muted">محمد حسين النائيني</p><h1 id="book-title">تنبيه الأمة وتنزيه الملة</h1><p class="muted">الطبعة العربية المطبوعة · مسوّدة <bdi>DEMO-BA-2012-01</bdi></p></div>
+    <p id="status" class="status" role="status"></p>
+  </section>
+  <div class="workspace">
+    <section class="card queue" aria-labelledby="queue-title">
+      <h2 id="queue-title">القرارات المطلوبة</h2>
+      <ul id="queue"></ul>
+    </section>
+    <section class="card decision" aria-labelledby="decision-title">
+      <div class="section-top"><h2 id="decision-title"></h2><bdi id="decision-tags" class="tags"></bdi></div>
+      <p id="decision-description"></p>
+      <h3>الدليل والنتيجة</h3>
+      <dl id="evidence"></dl>
+      
+      <form id="decision-form">
+        <div id="agency-control" hidden>
+          <label for="agency">رمز وكالة الفهرسة في التجربة</label>
+          <div class="input-row"><input id="agency" dir="ltr" maxlength="20" autocomplete="off" placeholder="DEMO"><button type="button" class="quiet" id="use-demo">استخدم رمز التجربة</button></div>
+          <p class="help">يمكن استخدام <bdi>DEMO</bdi> لاختبار التصدير. لا يُستخدم رمز التجربة في الفهرس المؤسسي.</p>
+        </div>
+        <label for="reason">سبب القرار</label><textarea id="reason" rows="2" maxlength="400" required></textarea>
+        <button type="submit" class="primary" id="save-decision"></button>
+      </form>
+    </section>
+    <section class="card preview" aria-labelledby="preview-title">
+      <div class="section-top"><h2 id="preview-title">معاينة التسجيلة</h2><bdi class="tags">MARC 21</bdi></div>
+      <p class="help">تتحدّث الحقول بعد حفظ القرار.</p>
+      <pre id="mrk" dir="ltr" tabindex="0" aria-label="نص MARC قابل للتمرير"></pre>
+    </section>
+  </div>
+  <details class="card audit"><summary>سجل القرارات <span id="audit-count"></span></summary><ol id="audit"></ol></details>
+  <section class="card actions" aria-label="اعتماد وتصدير"><div><strong id="approval-label"></strong><p id="approval-note" class="help"></p></div><div class="action-buttons"><button type="button" class="primary" id="approve">اعتماد النسخة التدريبية</button><button type="button" id="download">تنزيل MRK</button></div></section>
+  <p id="notice" role="status" class="help"></p>
+</main>
+</body>
+</html>

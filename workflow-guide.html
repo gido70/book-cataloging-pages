@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts-amiri.css"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خريطة وكالة فهرسة الكتاب | MARC 21 وBIBFRAME 2.0</title>
+<style>
+:root{--ink:#193641;--muted:#426168;--paper:#f5f3eb;--card:#fffcf7;--line:#c4d4d1;--teal:#08584e}
+*{box-sizing:border-box}html{direction:rtl;scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:1.13rem/1.75 Amiri,"Noto Naskh Arabic",Tahoma,serif;text-align:right}
+main{margin:auto;max-width:70rem;padding:clamp(.75rem,4vw,2.4rem)}header{background:#133d41;color:#fff;border-radius:1rem;padding:clamp(1rem,5vw,2.7rem)}
+h1,h2,h3{line-height:1.3;margin:.45em 0}h1{font-size:clamp(1.9rem,5.5vw,3.2rem)}h2{font-size:1.7rem}h3{font-size:1.18rem}p{margin:.48em 0 .8em}
+main>section{margin-block:1.7rem}a{color:var(--teal);text-underline-offset:.2em;overflow-wrap:anywhere}a:focus-visible,summary:focus-visible{outline:3px solid #a15a0c;outline-offset:3px}
+header nav,.links{display:flex;gap:.36rem .6rem;flex-wrap:wrap}header a{color:white}.links a,header nav a{border:1px solid var(--line);border-radius:.4rem;padding:.1rem .5rem}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}.cluster{background:#e7f1ed;border:1px solid var(--line);padding:.6rem .75rem;border-radius:.65rem}
+.cluster ol{list-style:none;padding:0;margin:.45rem 0}.cluster li+li{margin-top:.3rem}.cluster a{display:block;background:var(--card);padding:.2rem .45rem;border-radius:.4rem}
+.cluster bdi,.step bdi,.loop bdi{font: .87em Amiri,serif;color:var(--teal)}
+.loop{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.65rem}.loop a{display:inline-block;background:#fbefd9;border-radius:.4rem;padding:.17rem .48rem;color:#634112}
+details{background:var(--card);border:1px solid var(--line);border-radius:.65rem;margin:.52rem 0;overflow-wrap:anywhere}details:target{border:2px solid var(--teal)}
+summary{cursor:pointer;padding:.55rem .75rem;font-weight:bold}.content{padding:.35rem .9rem .75rem;border-top:1px solid var(--line)}.actions a{border-style:dashed}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;direction:rtl;text-align:right}th,td{text-align:right;padding:.47rem .62rem;vertical-align:top;border:1px solid var(--line)}th{background:#e7f1ed}td{background:var(--card)}
+code{direction:ltr;unicode-bidi:isolate;font-size:.86em}.note{background:#e7f1ed;border-inline-start:4px solid var(--teal);padding:.5rem .75rem;border-radius:.4rem}
+@media(max-width:840px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:470px){.grid{grid-template-columns:1fr}body{font-size:1rem}}
+.format-selector fieldset{border:1px solid var(--line);border-radius:.55rem;margin:.7rem 0;padding:.45rem .75rem;display:flex;gap:.35rem 1rem;flex-wrap:wrap}
+.format-selector label{display:inline-flex;align-items:center;gap:.32rem;cursor:pointer}.format-selector input{accent-color:var(--teal)}
+.format-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:.65rem}.format-card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.55rem .82rem}.format-card[hidden]{display:none}
+
+.record-wrap{max-width:100%;overflow:auto;background:#f1f5f1;border:1px solid var(--line);border-radius:.5rem}
+.example-code{margin:0;padding:.75rem;text-align:left;line-height:1.55;unicode-bidi:plaintext}
+#example-download{background:var(--teal);color:white;border:0;border-radius:.4rem;padding:.3rem .65rem;font:inherit;cursor:pointer}
+#example-download:focus-visible,.record-wrap:focus-visible{outline:3px solid #a15a0c;outline-offset:3px}
+button,input,select,textarea,pre,code{font-family:Amiri,serif}
+</style></head><body><main>
+<header><h1>خريطة وكالة فهرسة الكتاب</h1><p>الكتاب هو المسار الأساسي. تمر الرسائل الجامعية والمخطوطات والمواد النصية القريبة بالخطوات الثماني عشرة نفسها، مع اختلاف مصادر الوصف والحقول المطلوبة. تُشتق مخرجات MARC 21 وBIBFRAME 2.0 من الإصدار الذي اعتمده المفهرس.</p>
+<nav aria-label="أقسام الإندكس"><a href="#map">الخريطة</a><a href="#profiles">أنواع الموارد</a><a href="#details">الخطوات الـ18</a><a href="#evidence">الأدلة والاعتماد</a><a href="#formats">صيغ التصدير</a><a href="#run">تنفيذ n8n</a><a href="#study">اختبار الدكتوراه</a><a href="#example">المثال التطبيقي</a></nav></header>
+<section id="map"><h2>شبكة الخطوات</h2><p>اتبع الأرقام تصاعديًا. روابط الرجوع تختصر مسار إعادة التحقق عندما لا تكفي الأدلة.</p><div class="grid"><section class="cluster"><h3>إثبات النسخة والطبعة</h3><ol start="1"><li><a href="#step-01"><bdi>01</bdi> استلام الكتاب وتحديد النطاق</a></li><li><a href="#step-02"><bdi>02</bdi> قراءة الصور وإسناد النص</a></li><li><a href="#step-03"><bdi>03</bdi> إعداد مفاتيح البحث والهوية</a></li><li><a href="#step-04"><bdi>04</bdi> البحث وجمع التسجيلات المرشحة</a></li><li><a href="#step-05"><bdi>05</bdi> مطابقة الطبعة واختيار مسار الفهرسة</a></li></ol></section><section class="cluster"><h3>الوصف والأسماء واللغات</h3><ol start="6"><li><a href="#step-06"><bdi>06</bdi> تحليل المسؤوليات والأدوار</a></li><li><a href="#step-07"><bdi>07</bdi> ضبط الأسماء ونقاط الإتاحة</a></li><li><a href="#step-08"><bdi>08</bdi> تحديد العمل الأصلي والترجمة واللغات</a></li><li><a href="#step-09"><bdi>09</bdi> نقل العنوان وعبارة المسؤولية</a></li><li><a href="#step-10"><bdi>10</bdi> إثبات الطبعة والنشر</a></li><li><a href="#step-11"><bdi>11</bdi> الوصف المادي والملاحظات</a></li></ol></section><section class="cluster"><h3>الموضوع والتصنيف وتجميع التسجيلات</h3><ol start="12"><li><a href="#step-12"><bdi>12</bdi> تحليل الموضوع والرؤوس</a></li><li><a href="#step-13"><bdi>13</bdi> تصنيف مكتبة الكونغرس 050</a></li><li><a href="#step-14"><bdi>14</bdi> تصنيف ديوي 082</a></li><li><a href="#step-15"><bdi>15</bdi> تجميع MARC 21 وBIBFRAME</a></li></ol></section><section class="cluster"><h3>الفحص والاعتماد والتصدير</h3><ol start="16"><li><a href="#step-16"><bdi>16</bdi> الفحص الآلي ومراجعة الاتساق</a></li><li><a href="#step-17"><bdi>17</bdi> المراجعة البشرية والاعتماد</a></li><li><a href="#step-18"><bdi>18</bdi> التصدير والأرشفة</a></li></ol></section></div>
+<div class="loop"><a href="#profiles">نوع المورد غير محسوم ← مسارات الموارد</a><a href="#step-05">اختلاف الطبعة ← الخطوة <bdi>05</bdi></a><a href="#critic">التباس دور الناقد ← حالة المسؤولية</a><a href="#step-12">خلاف الموضوع ← الخطوة <bdi>12</bdi></a><a href="#step-16">خلل بنيوي ← الخطوة <bdi>16</bdi></a><a href="#step-17">اعتماد أو إرجاع ← الخطوة <bdi>17</bdi></a></div>
+<p class="note"><strong>أثر المراجعة.</strong> لكل قيمة مُخرجة نحتفظ بدليل مباشر أو ناتج قاعدة قابلة للتحقق. تُعرض التعارضات والحقول الحرجة في شاشة واحدة للمفهرس المخوّل، وتظل أدلة سائر الحقول قابلة للفتح. <a href="#evidence">عرض ضوابط الأدلة والاعتماد</a>.</p></section>
+
+<section id="profiles"><h2>اختر مسار المورد في الخطوة 01</h2>
+<p>يُحسم نوع المورد بعد فحص ما سيصفه السجل. الصيغة الرقمية خاصية للتجسيد، وقد تكون كتابًا إلكترونيًا أو رسالة مودعة أو تصويرًا لمخطوط.</p>
+<details id="profile-book" open><summary>الكتاب المطبوع أو الإلكتروني</summary><div class="content">
+<ul>
+<li><strong>الأدلة عند الاستلام.</strong> صفحة العنوان وظهرها والغلاف، مع الترقيم والمحتويات والمقدمة عند الحاجة. للكتاب الإلكتروني تُفحص صفحة العنوان داخل المورد وبيانات المنصة وهوية التجسيد.</li>
+<li><strong>قرار المطابقة.</strong> قارن الطبعة والناشر والتاريخ والشكل قبل نقل سجل خارجي. افحص ISBN إن وُجد. يظل ISBN الخاص بشكل آخر دليل بحث ولا يُنقل إلى <bdi>020 |a</bdi> في هذا السجل.</li>
+<li><strong>حالات داخل مسار الكتب.</strong> الكتاب المنشور المبني على رسالة يُوصف وفق بيانات نشر الكتاب. تُدرس علاقة الرسالة السابقة في <bdi>500</bdi> إذا ثبتت وكانت ملائمة. الطبعة المحققة لمخطوط تُوصف ككتاب، ويُثبت دور المحقق وتُذكر النسخ المعتمدة متى دل عليها التحقيق.</li>
+<li><strong>ملف التصنيف.</strong> <bdi>050</bdi> و<bdi>082</bdi> هدفان لكل كتاب بحسب سياسة المشروع. أي منهما يبقى معلّقًا عند تعذّر التحقق، ويوقف إصدار التسجيلة الكاملة ما دام التصنيف مطلوبًا.</li>
+</ul><p class="links"><a href="#step-05">مطابقة التجسيد</a><a href="#step-10">الطبعة والنشر</a><a href="https://www.loc.gov/marc/bibliographic/bd502.html">MARC 502 وعلاقته بالملاحظة 500</a><a href="https://rbms.info/dcrm/dcrmr/">RBMS — وصف الكتب النادرة</a></p></div></details>
+<details id="profile-thesis"><summary>الرسالة الجامعية الأصلية</summary><div class="content">
+<ul>
+<li><strong>الأدلة عند الاستلام.</strong> صفحة عنوان الرسالة وبيان الدرجة وصفحة الإجازة إن توفرت، مع السجل الرسمي في مستودع الجامعة أو فهرسها. افحص المؤلف والجامعة والدرجة وسنة منحها وإصدار الملف. استخدم معرّف الإيداع أو DOI أو Handle عند وجوده وتحقق من وجهته.</li>
+<li><strong>حقول القرار.</strong> يُراجع <bdi>502 |b</bdi> للدرجة و<bdi>|c</bdi> للجهة المانحة و<bdi>|d</bdi> لسنة المنح و<bdi>|o</bdi> لمعرّف الرسالة عند انطباقه. توثَّق سنة الإيداع أو الرقمنة في موضعها وفق مصدرها. يُراجع <bdi>LDR/06</bdi> للرسالة النصية غير المنشورة وفق تعريف المادة المخطوطة والحالة الفعلية. افحص الرمز <bdi>m</bdi> في <bdi>008/24–27</bdi> عندما تنطبق معاملات الكتب وترميز طبيعة المحتوى.</li>
+<li><strong>الأدوار والإتاحة.</strong> طالب الدرجة هو منشئ الرسالة إذا أثبته المصدر. يُضاف المشرف أو الجهة المانحة كنقطة إتاحة عند ثبوت الدور وتطبيق سياسة المؤسسة. افحص <bdi>506</bdi> لقيد الوصول و<bdi>540</bdi> لشروط الاستخدام عند انطباقهما، و<bdi>856</bdi> للوجهة المسموح بعرضها.</li>
+<li><strong>التعارض.</strong> إذا خالفت صفحة الإجازة سجل المستودع، اعرض الشاهدين وحدد هل يتعلق الاختلاف بالمنح أو المناقشة أو الإيداع. تُحال الدرجة أو الجهة أو السنة المطلوبة إلى المراجع قبل اعتمادها إذا استمر الخلاف.</li>
+</ul><p class="links"><a href="https://www.loc.gov/marc/bibliographic/bd502.html">MARC 502</a><a href="https://www.loc.gov/marc/bibliographic/bdleader.html">MARC Leader</a><a href="https://www.loc.gov/marc/bibliographic/bd008b.html">MARC 008</a><a href="https://www.loc.gov/marc/bibliographic/bd506.html">MARC 506</a><a href="https://www.loc.gov/marc/bibliographic/bd540.html">MARC 540</a><a href="https://www.loc.gov/marc/bibliographic/bd856.html">MARC 856</a><a href="#step-17">اعتماد المفهرس</a></p></div></details>
+<details id="profile-manuscript"><summary>المخطوط النصي المفرد وتصويره الرقمي</summary><div class="content">
+<ul>
+<li><strong>الأدلة عند الاستلام.</strong> اسم الجهة الحافظة والمجموعة ورقم الحفظ، مع أول النص وآخره وخاتمة النسخ إن وجدت والتوريق المتاح. تُوثق صورة الفحص بالورقة والوجه أو الظهر. تُقرأ القياسات والخط والتجليد والتمليكات من نسخة مفحوصة أو وصف معتمد من الجهة الحافظة.</li>
+<li><strong>الهوية والنسبة.</strong> فرّق بين مؤلف النص والناسخ والمالك، وبين تاريخ التأليف وتاريخ نسخ هذه النسخة وتاريخ رقمنتها. إذا وردت نسبة محتملة تُنقل بصفتها المدعومة. يُعرض النص غير المقروء باعتباره كذلك ويُحال إلى مختص عند تأثيره على الهوية أو التاريخ. تُحفظ الصيغة التاريخية الأصلية مع أي تحويل تقويمي موثق ودرجة يقينه.</li>
+<li><strong>الحقول بحسب الملف.</strong> راجع <bdi>LDR/06=t</bdi> للمادة اللغوية المخطوطة ضمن شروط المواصفة، والمستوى الببليوغرافي بحسب وحدة الوصف. افحص <bdi>264</bdi> بوظيفة الإنتاج حيث ينطبق، و<bdi>300</bdi> للوصف، و<bdi>561</bdi> لتاريخ الحيازة و<bdi>563</bdi> للتجليد، و<bdi>852</bdi> للموقع ورقم الحفظ بحسب سياسة المقتنيات. نقل معلومات الحيازة يخضع لإذن العرض المؤسسي.</li>
+<li><strong>النسخة الرقمية.</strong> اربط التصوير بسجل الحافظ ورقم الحفظ المطابقين. إن وُصف الرقمي في سجل مستقل فاختبر علاقة الشكل الآخر بـ<bdi>776</bdi> عندما تنطبق. وإن وصف جسم السجل الأصل وأضيفت بيانات الاستنساخ فافحص <bdi>533</bdi> بحسب سياسة الوصف. اختبر علاقة رابط <bdi>856</bdi> بالمورد الموصوف وقيود الإتاحة.</li>
+<li><strong>مرجع الوصف.</strong> تُعتمد سياسة المؤسسة لتطبيق RDA وإرشادات وصف المخطوطات. يُستخدم <bdi>DCRM(MSS)</bdi> عند اعتماده، ويمكن حفظ وصف تفصيلي إضافي وفق <bdi>TEI P5 msDesc</bdi> إذا اختارته الجهة.</li>
+</ul><p class="links"><a href="https://rbms.info/dcrm/dcrmmss/">RBMS — DCRM(MSS)</a><a href="https://rbms.info/dcrm/rda/">سياسات RBMS بشأن DCRM وRDA</a><a href="https://www.tei-c.org/release/doc/tei-p5-doc/en/html/MS.html">TEI — وصف المخطوطات</a><a href="https://www.loc.gov/marc/bibliographic/bd561.html">MARC 561</a><a href="https://www.loc.gov/marc/bibliographic/bd563.html">MARC 563</a><a href="https://www.loc.gov/marc/bibliographic/bd852.html">MARC 852</a><a href="https://www.loc.gov/marc/bibliographic/bd533.html">MARC 533</a><a href="https://www.loc.gov/marc/bibliographic/bd776.html">MARC 776</a></p></div></details>
+<details id="profile-related"><summary>المواد النصية القريبة والحالات التي تحتاج قرارًا</summary><div class="content">
+<ul>
+<li>التقرير المنشور أو أعمال المؤتمر المنشورة أو الكتاب النادر تُفحص بوصفها مواد أحادية الجزء أو متعددة الأجزاء بحسب حالتها، مع إضافة قواعد النوع المعتمدة. يُوثّق الفرق بين تاريخ انعقاد المؤتمر وتاريخ نشر أعماله.</li>
+<li>الحولية المستمرة أو المجموعة الأرشيفية أو المادة غير النصية تُحال من خطوة الاستلام إلى ملف وصف متخصص. يبدأ إنتاج التسجيلة عند توفر ملف معتمد لهذا النوع.</li>
+<li>في المسارات الإضافية يُحدد ملف المؤسسة ما يُطلب في <bdi>050</bdi> و<bdi>082</bdi>. يُحفظ رقم الحفظ أو معرّف الإيداع في موضعه، ويُعيّن التصنيف حين تنطبق سياسته وتتوفر أدلته.</li>
+</ul><p class="links"><a href="https://www.loc.gov/aba/rda/mgd/">وثائق LC–PCC الإرشادية لـRDA</a><a href="#step-01">الاستلام وتحديد النطاق</a></p></div></details>
+</section>
+<section id="critic"><h2>حالة الناقد أو الكاتب أو المؤلف</h2>
+<p>الحكم يبدأ من سؤالين: من أنشأ العمل الذي نصفه؟ وما العمل أو الشخص الذي يتناوله النص؟ افحص صفحة العنوان والمقدمة والمحتويات، ثم اتبع المسار الملائم.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">ما الذي تثبته النسخة؟</th><th scope="col">قرار الوكيل ومسار التحقق</th></tr></thead><tbody>
+<tr><td>الناقد ألّف كتابًا مستقلًا يدرس رواية لكاتب آخر.</td><td>يفحص إدخال الناقد بوصفه منشئ الدراسة في <bdi>100</bdi>. يفحص <bdi>600</bdi> لصاحب الرواية أو لنقطة الإتاحة الاسمية العنوانية للعمل موضوع النقد عندما ينطبق ذلك، ويختار الرأس والتفريع بحسب الاستناد وموضوع الدراسة. يعود إلى <a href="#step-06">06</a> ثم <a href="#step-12">12</a>.</td></tr>
+<tr><td>الرواية نفسها منشورة ومعها مقدمة أو تعليق لناقد.</td><td>يفحص إدخال مؤلف الرواية في <bdi>100</bdi>، وإتاحة الناقد في <bdi>700</bdi> بالدور المثبت إذا كانت إتاحته مطلوبة. ينقل عبارة المسؤولية المناسبة في <bdi>245 |c</bdi> وفق مصدرها والسياسة. إذا كانت الدراسة والعمل الأصلي جوهريين معًا، يفحص معاملة المورد المركب ونقاط الإتاحة الملائمة قبل الاختيار.</td></tr>
+<tr><td>الكتاب عن حياة الناقد أو فكره.</td><td>يفحص <bdi>600</bdi> للناقد موضوعًا للكتاب. يحدد منشئ الكتاب من بيان المسؤولية وأدلة النسخة ويثبت صورته الاستنادية.</td></tr>
+<tr><td>يوجد غموض بين «تأليف» و«دراسة» و«تقديم».</td><td>يحفظ العبارات كما وردت، ويفحص مقدمة العمل والمحتويات، ويراجع هوية الشخص في ملف الاستناد. إذا لم يُحسم الدور، يعرضه معلّقًا قبل تثبيت حقول الإتاحة أو التصنيف.</td></tr>
+</tbody></table></div><p class="links"><a href="https://access.rdatoolkit.org/">RDA Toolkit</a><a href="https://access.rdatoolkit.org/PolicyStatement/Index?externalId=en-US_ala-0bd84b44-ab99-3250-b777-26927ba54e00">RDA Toolkit — سياسة LC-PCC لبيان المسؤولية</a><a href="https://id.loc.gov/authorities/names.html">استناد الأسماء LCNAF</a><a href="https://www.loc.gov/marc/relators/">قائمة الأدوار في MARC</a><a href="https://www.loc.gov/marc/bibliographic/bd100.html">MARC 100</a><a href="https://www.loc.gov/marc/bibliographic/bd700.html">MARC 700</a><a href="https://www.loc.gov/marc/bibliographic/bd600.html">MARC 600</a><a href="https://www.loc.gov/aba/publications/FreeSHM/freeshm.html">دليل رؤوس الموضوعات LC Subject Headings Manual</a></p></section>
+<section id="details"><h2>تفاصيل الخطوات الثماني عشرة</h2><p>تتضمن كل خطوة أدلتها ومخرجها ودواعي الرجوع. اتبع <a href="#profiles">ملف نوع المورد</a> المُثبَت عند الاستلام.</p><details class="step" id="step-01">
+<summary><bdi>01</bdi> استلام الكتاب وتحديد النطاق</summary>
+<div class="content"><p><strong>داخل الخطوة.</strong> ينشئ معرّفًا لكل مورد ووحدة وصف، ويثبت نوع المورد وتجسيده ومستوى وصفه. في المسار الأساسي يميّز الكتاب المطبوع من الإلكتروني والمجلد المنفرد من الجزء ضمن مجموعة. يطلب صفحة العنوان، وصفحة حقوق النشر أو ظهر صفحة العنوان، والغلاف. يطلب المحتويات والمقدمة والخاتمة أو صفحة الترقيم عند الحاجة. يسجّل أسماء الملفات ويربط كل صورة بالكتاب.</p>
+<p><strong>الدليل ومصدر القرار.</strong> النسخة نفسها، وتعليمات المؤسسة لتسجيل نوع المورد واللغة ورمز الجهة وملف الاستيراد.</p>
+<p><strong>المخرج ومتى نعيد النظر.</strong> ملف أدلة مرتبط بنسخة محددة. إذا التبست هوية الصور أو غابت صفحة لازمة، يُطلب استكمالها قبل حسم القرار.</p>
+<p class="links"><a href="https://access.rdatoolkit.org/">RDA Toolkit</a><a href="https://access.rdatoolkit.org/PolicyStatement/Index?externalId=en-US_ala-0bd84b44-ab99-3250-b777-26927ba54e00">RDA Toolkit — سياسة LC-PCC لبيان المسؤولية</a></p>
+<p class="note">للرسالة أو المخطوط أو حالة قريبة افتح <a href="#profiles">مسار المورد</a> أولًا. يُفصل بين مرفقات الدفعة، ويبدأ التحقق من جديد إذا ظهر أن صورة تخص نسخة أخرى.</p>
+<p class="links actions"><a href="#step-02">الخطوة التالية <bdi>02</bdi></a></p></div></details><details class="step" id="step-02">
+<summary><bdi>02</bdi> قراءة الصور وإسناد النص</summary>
+<div class="content"><p><strong>داخل الخطوة.</strong> يستخرج نصًا لكل صورة، ويحفظ النص المنقول وموضعه وصورة المصدر. يضع علامة على الكلمات أو الأرقام غير الواضحة، ويقارن صفحة العنوان بالغلاف وبيانات النشر. يحتفظ بنسخة النص الأصلية ونسخة منفصلة للبحث.</p>
+<p><strong>الدليل ومصدر القرار.</strong> الصور الأصلية، والأولوية لمصدر البيانات المفضّل بحسب عنصر الوصف وتعليمات RDA المعتمدة.</p>
+<p><strong>المخرج ومتى نعيد النظر.</strong> جدول شواهد للعنوان والمسؤولية والطبعة والنشر. إذا غمض حرف أو رقم مؤثّر، يعود إلى الصورة أو يطلب لقطة أوضح.</p>
+<p class="links"><a href="https://access.rdatoolkit.org/PolicyStatement/Index?externalId=en-US_ala-0bd84b44-ab99-3250-b777-26927ba54e00">RDA Toolkit — سياسة LC-PCC لبيان المسؤولية</a><a href="https://www.loc.gov/marc/bibliographic/bd245.html">MARC 245</a></p>
+<p class="note">اربط كل مقتطف باسم الملف والصفحة أو الورقة والوجه أو الظهر وموضعه. اعرض القراءة المشكوك فيها بجانب الصورة. يقتصر التطبيع الإملائي على مفاتيح البحث، ويُحجب الاستكمال التخميني للقراءة.</p>
+<p class="links actions"><a href="#step-03">الخطوة التالية <bdi>03</bdi></a><a href="#step-01">الخطوة <bdi>01</bdi></a></p></div></details><details class="step" id="step-03">
+<summary><bdi>03</bdi> إعداد مفاتيح البحث والهوية</summary>
+<div class="content"><p><strong>داخل الخطوة.</strong> يفصل العنوان الرئيس والفرعي وعبارة المسؤولية والطبعة والناشر والتاريخ وISBN. يزيل الشرطات من نسخة ISBN المخصّصة للبحث، ويفحص رقم التحقق، ويميّز رقم المطبوع عن الإلكتروني. يبني بدائل اسم وعنوان للبحث ويحتفظ بالنقل كما ورد.</p>
+<p><strong>الدليل ومصدر القرار.</strong> صفحة العنوان وحقوق النشر والباركود، وتعريف الحقل 020.</p>
+<p><strong>المخرج ومتى نعيد النظر.</strong> مفاتيح بحث معلّلة. إذا ظهر ISBN غير صحيح أو خاص بتجسيد مختلف، يعلّمه ويقرر استخدام 020 |z وفق الحقل والسياسة عند انطباقه، ويواصل البحث بالمفاتيح الأخرى.</p>
+<p class="links"><a href="https://www.loc.gov/marc/bibliographic/bd020.html">MARC 020</a><a href="https://www.loc.gov/marc/bibliographic/bd245.html">MARC 245</a></p>
+<p class="note">للرسالة استخدم معرّف المستودع أو DOI أو Handle حيث ثبت، وللمخطوط استخدم الجهة الحافظة والمجموعة ورقم الحفظ المركب. يُراجع <a href="https://www.loc.gov/marc/bibliographic/bd024.html">024</a> للمعرّفات المعيارية الأخرى عندما ينطبق.</p>
+<p class="links actions"><a href="#step-04">الخطوة التالية <bdi>04</bdi></a></p></div></details><details class="step" id="step-04">
+<summary><bdi>04</bdi> البحث وجمع التسجيلات المرشحة</summary>
+<div class="content"><p><strong>داخل الخطوة.</strong> يبحث في الفهرس المحلي أولًا للتحقق من التكرار. يبحث خارجيًا بالـISBN ثم بالعنوان والمؤلف، ويضيّق النتائج بالناشر والسنة والطبعة. يسجّل لكل نتيجة رابطها أو معرّفها، وتاريخ الفحص والحقول المنقولة ومصدرها. يسجّل تعذّر الوصول منفصلًا عن البحث الذي لم يجد نتيجة.</p>
+<p><strong>الدليل ومصدر القرار.</strong> فهرس المؤسسة أو Symphony عند توافره، فهرس مكتبة الكونغرس، WorldCat، المكتبة البريطانية، الفهرس العربي الموحد، وفهارس جامعات عند الحاجة.</p>
+<p><strong>المخرج ومتى نعيد النظر.</strong> قائمة تسجيلات مرشحة قابلة للمراجعة. عند تعطل مصدر يرجع إلى مصدر متاح أو يحيل فحص المصدر يدويًا.</p>
+<p class="links"><a href="https://catalog.loc.gov/">فهرس مكتبة الكونغرس</a><a href="https://search.worldcat.org/">WorldCat</a><a href="https://bl.libguides.com/how-to-search/searching-the-catalogue">دليل البحث في فهرس المكتبة البريطانية</a><a href="https://www.aruc.org/ar">الفهرس العربي الموحد</a></p>
+<p class="note">الأولوية الخارجية لجهة منح الدرجة في الرسائل وللجهة الحافظة في المخطوطات. سجّل الاستعلام والنتيجة ووقت الفحص وطريقة الوصول. ميّز صفحة العرض اليدوية عن واجهة الاستعلام المصرّح بها، وراجع <a href="#tools">جدول الأدوات</a>.</p>
+<p class="links actions"><a href="#step-05">الخطوة التالية <bdi>05</bdi></a></p></div></details><details class="step" id="step-05">
+<summary><bdi>05</bdi> مطابقة الطبعة واختيار مسار الفهرسة</summary>
+<div class="content"><p><strong>داخل الخطوة.</strong> يقارن العنوان والمسؤولية مع الطبعة والناشر والسنة واللغة والشكل وISBN عند وجوده. يراجع الطبعات المترجمة والرقمية والمتعددة المجلدات ويستبعد التسجيلات غير المطابقة. يميّز بين استخدام تسجيلة مطابقة بعد مراجعتها وإنشاء وصف أصلي.</p>
+<p><strong>الدليل ومصدر القرار.</strong> النسخة محل العمل هي مرجع مطابقة التجسيد. تُستخدم المعرفات والمصادر الخارجية لترجيح المطابقة وتوثيقها.</p>
+<p><strong>المخرج ومتى نعيد النظر.</strong> قرار مسبب لكل مرشح. إذا بقي اختلاف في الطبعة أو التجسيد يعود إلى 02 أو 04. إذا لم توجد مطابقة كافية يبدأ وصفًا أصليًا، إذا كانت أدلة النسخة تكفي.</p>
+<p class="links"><a href="https://access.rdatoolkit.org/PolicyStatement/Index?externalId=en-US_ala-0bd84b44-ab99-3250-b777-26927ba54e00">RDA Toolkit — سياسة LC-PCC لبيان المسؤولية</a><a href="https://catalog.loc.gov/">فهرس مكتبة الكونغرس</a><a href="https://search.worldcat.org/">WorldCat</a></p>
+<p class="note">خزّن نتيجة المطابقة وسببها. الخيارات هي التجسيد نفسه، تجسيد آخر للعمل، نسخة محفوظة أخرى، أو تعارض غير محسوم. تكرار المعرّف أو تطابق العنوان وحده يُحال للفحص عند وجود أدلة اختلاف.</p>
+<p class="links actions"><a href="#step-06">الخطوة التالية <bdi>06</bdi></a><a href="#step-02">الخطوة <bdi>02</bdi></a><a href="#step-04">الخطوة <bdi>04</bdi></a></p></div></details><details class="step" id="step-06">
+<summary><bdi>06</bdi> تحليل المسؤوليات والأدوار</summary>
+<div class="content"><p><strong>داخل الخطوة.</strong> يقرأ صيغة النسبة على صفحة العنوان، ثم يفحص المقدمة والمحتويات لمعرفة ما ألّفه كل شخص. يفرّق بين مؤلف العمل، وكاتب الدراسة النقدية المستقلة، وكاتب المقدمة أو التعليق، والمحرر، والمترجم، والشخص موضوع الدراسة. يقرر نوع نقطة الإتاحة وفق قواعد اختيار منشئ العمل.</p>
+<p><strong>الدليل ومصدر القرار.</strong> صفحة العنوان والنص الذي كتبَه الشخص، ثم RDA وسياسات LC-PCC عند اعتمادها وقائمة أدوار MARC.</p>
+<p><strong>المخرج ومتى نعيد النظر.</strong> جدول اسم ودور وعمل منسوب ودليل. إذا التبس دور الناقد أو طبيعة العمل يعود إلى 02 أو 05 قبل إنشاء 100 أو 700 أو 600.</p>
+<p class="links"><a href="https://access.rdatoolkit.org/PolicyStatement/Index?externalId=en-US_ala-0bd84b44-ab99-3250-b777-26927ba54e00">RDA Toolkit — سياسة LC-PCC لبيان المسؤولية</a><a href="https://www.loc.gov/marc/relators/">قائمة الأدوار في MARC</a><a href="https://www.loc.gov/marc/bibliographic/bd100.html">MARC 100</a><a href="https://www.loc.gov/marc/bibliographic/bd700.html">MARC 700</a><a href="https://www.loc.gov/marc/bibliographic/bd600.html">MARC 600</a></p>
+<p><strong>في BIBFRAME.</strong> تُحفظ المساهمات وأدوارها على المستوى الملائم وتُربط بالفاعل بعد التحقق. الشخص موضوع الكتاب يُمثَّل بوصفه موضوعًا. <a href="#bf-rules">قواعد التمثيل والتحقق</a></p><p class="note">في الرسائل أثبت دور الباحث والمشرف والجهة المانحة من المستند أو المستودع الرسمي. في المخطوطات افصل الناسخ والمالك عن المؤلف. عند التباس دور الناقد راجع <a href="#critic">حالات المسؤولية</a>.</p>
+<p class="links actions"><a href="#step-07">الخطوة التالية <bdi>07</bdi></a><a href="#step-02">الخطوة <bdi>02</bdi></a><a href="#step-05">الخطوة <bdi>05</bdi></a></p></div></details><details class="step" id="step-07">
+<summary><bdi>07</bdi> ضبط الأسماء ونقاط الإتاحة</summary>
+<div class="content"><p><strong>داخل الخطوة.</strong> يبحث عن الصورة الاستنادية للاسم ويقارن التواريخ والأسماء البديلة والأعمال المرتبطة قبل قبول التطابق. يسجل المعرّف الاستنادي عند ثبوته. يختار 100 عند انطباق المدخل الرئيس الشخصي، و700 للإتاحة الإضافية، أو الحقل المناسب للهيئة أو عن طريق العنوان بحسب الحالة.</p>
+<p><strong>الدليل ومصدر القرار.</strong> LCNAF وسجل الاستناد المحلي، وقواعد المؤسسة وRDA. يُستخدم سجل ببليوغرافي مؤيد إذا لزم التمييز بين اسمين متشابهين.</p>
+<p><strong>المخرج ومتى نعيد النظر.</strong> نقاط إتاحة مبنية على هوية ودور موثّقين. إذا بقيت الهوية غير محسومة، لا يربط معرّفًا افتراضيًا ويعرض الحالة للمفهرس.</p>
+<p class="links"><a href="https://id.loc.gov/authorities/names.html">استناد الأسماء LCNAF</a><a href="https://access.rdatoolkit.org/PolicyStatement/Index?externalId=en-US_ala-0bd84b44-ab99-3250-b777-26927ba54e00">RDA Toolkit — سياسة LC-PCC لبيان المسؤولية</a><a href="https://www.loc.gov/marc/bibliographic/bd100.html">MARC 100</a><a href="https://www.loc.gov/marc/bibliographic/bd700.html">MARC 700</a><a href="https://www.loc.gov/marc/bibliographic/">مواصفة MARC 21 الببليوغرافية</a></p>
+<p class="note">عند تشابه الأسماء طابق قرينة فارقة مثل تاريخ موثق أو عمل مرتبط أو جهة انتساب. احفظ رابط الاستناد ومعرّفه. تُنشأ الصيغة المحلية المؤقتة بإذن المفهرس وفق سياسة المؤسسة، مع تسجيل سبب عدم الربط.</p>
+<p class="links actions"><a href="#step-08">الخطوة التالية <bdi>08</bdi></a><a href="#step-06">الخطوة <bdi>06</bdi></a></p></div></details><details class="step" id="step-08">
+<summary><bdi>08</bdi> تحديد العمل الأصلي والترجمة واللغات</summary>
+<div class="content"><p><strong>داخل الخطوة.</strong> يتحقق من وجود ترجمة ولغاتها، ويبحث عن العنوان المفضّل للعمل وعلاقته بالتجسيد الحالي. في الترجمة العربية المعتادة ذات المؤلف الشخصي، يفحص 100 بصيغته الاستنادية اللاتينية وفق ملف المؤسسة، و240 للعنوان المفضّل مع |lArabic عندما ينطبق. يراجع 041 ولغة 008، وحقل 130 عند تطبيق المدخل الرئيس بالعنوان بدل 240.</p>
+<p><strong>الدليل ومصدر القرار.</strong> صفحة حقوق النشر أو المقدمة، والتسجيلة الاستنادية للعمل، وتسجيلة موثوقة للأصل، وتعريفات 130 و240 و041 و008.</p>
+<p><strong>المخرج ومتى نعيد النظر.</strong> صلة عمل ولغة موثقة. إذا تعذّر تحديد الأصل أو اللغة، يرجع إلى 04 أو 07 ويترك القيمة المجهولة دون اختلاق.</p>
+<p class="links"><a href="https://id.loc.gov/authorities/names.html">استناد الأسماء LCNAF</a><a href="https://www.loc.gov/marc/bibliographic/bd130.html">MARC 130</a><a href="https://www.loc.gov/marc/bibliographic/bd240.html">MARC 240</a><a href="https://www.loc.gov/marc/bibliographic/bd041.html">MARC 041</a><a href="https://www.loc.gov/marc/bibliographic/bd008b.html">MARC 008 للكتب</a><a href="https://www.loc.gov/marc/bibliographic/">مواصفة MARC 21 الببليوغرافية</a></p>
+<p><strong>في BIBFRAME.</strong> يربط التجسيد بالعمل المناسب، ويتحقق من علاقة الترجمة بالأصل ومستوى العنوان المفضل واللغة، ويستخدم Hub إذا اقتضى ملف التطبيق ذلك. <a href="#bf-rules">قواعد التمثيل والتحقق</a></p><p class="note">افحص لغة النص والمقدمات والملخصات ولغة الأصل بحسب وظيفة كل رمز. في الترجمة الوسيطة وثّق ما تثبته النسخة فقط. ضع علامة على أي لغة أصلية لم يثبتها مصدر صالح.</p>
+<p class="links actions"><a href="#step-09">الخطوة التالية <bdi>09</bdi></a><a href="#step-04">الخطوة <bdi>04</bdi></a><a href="#step-07">الخطوة <bdi>07</bdi></a></p></div></details><details class="step" id="step-09">
+<summary><bdi>09</bdi> نقل العنوان وعبارة المسؤولية</summary>
+<div class="content"><p><strong>داخل الخطوة.</strong> ينقل 245 من المصدر المحدد، ويوزع العنوان والعنوان الفرعي وعبارة المسؤولية على |a و|b و|c عند انطباقها. يضبط المؤشر الأول وفق وجود 1XX، ويحسب الثاني لعلامة الاستبعاد من الفرز. في الصيغ المعتادة يطبق The=4 وAn=3 وA=2، و«الـ» العربية=2 حيث تُستبعد وفق سياسة المؤسسة. يحسب المواضع المستبعَدة في النص الفعلي بحسب MARC 245، ويختبر المسافات وعلامات الترقيم والضبط والحالات التي تُعد فيها البداية جزءًا من كلمة. يبقى نص العنوان المنقول كاملاً. يستخدم 246 للعنوان المغاير عند الحاجة.</p>
+<p><strong>الدليل ومصدر القرار.</strong> صفحة العنوان، وتعليمات بيان العنوان والمسؤولية، وتعريف MARC 245 و246 وإعداد الفرز المحلي.</p>
+<p><strong>المخرج ومتى نعيد النظر.</strong> عنوان منقول مع سبب ضبط المؤشرين. اختلاف الغلاف أو ظهور عنوان موازٍ يُراجع في 02 قبل تقرير تمثيله.</p>
+<p class="links"><a href="https://access.rdatoolkit.org/PolicyStatement/Index?externalId=en-US_ala-0bd84b44-ab99-3250-b777-26927ba54e00">RDA Toolkit — سياسة LC-PCC لبيان المسؤولية</a><a href="https://www.loc.gov/marc/bibliographic/bd245.html">MARC 245</a><a href="https://www.loc.gov/marc/bibliographic/bd246.html">MARC 246</a></p>
+<p class="note">للرسالة يكون مرجع النقل مصدر العنوان المحدد في ملفها. للمخطوط دوّن موضع العنوان أو أساس العنوان المصوغ وفق القاعدة المعتمدة. تُراجع <a href="https://www.loc.gov/marc/bibliographic/bd588.html">588</a> عند انطباق ملاحظة مصدر الوصف.</p>
+<p class="links actions"><a href="#step-10">الخطوة التالية <bdi>10</bdi></a><a href="#step-02">الخطوة <bdi>02</bdi></a><a href="#step-06">الخطوة <bdi>06</bdi></a></p></div></details><details class="step" id="step-10">
+<summary><bdi>10</bdi> إثبات الطبعة والنشر</summary>
+<div class="content"><p><strong>داخل الخطوة.</strong> ينقل بيان الطبعة إلى 250 عند وروده، ويفصل مكان النشر والناشر وتاريخه في 264 بحسب الوظيفة. يميّز تاريخ النشر من تاريخ حقوق النشر ويضبط القيم المقدّرة وفق القاعدة المعتمدة. يراجع توافق النتيجة مع 008 و044 عند انطباقه.</p>
+<p><strong>الدليل ومصدر القرار.</strong> صفحة العنوان وظهرها وصفحة النشر أو بيانات المورد الإلكتروني، وتعريفات 250 و264 و008 و044.</p>
+<p><strong>المخرج ومتى نعيد النظر.</strong> بيانات نشر قابلة للإسناد، وعودة إلى 05 إذا ظهرت قرينة أن السجل المرشح يخص طبعة أخرى.</p>
+<p class="links"><a href="https://www.loc.gov/marc/bibliographic/bd250.html">MARC 250</a><a href="https://www.loc.gov/marc/bibliographic/bd264.html">MARC 264</a><a href="https://www.loc.gov/marc/bibliographic/bd008b.html">MARC 008 للكتب</a><a href="https://www.loc.gov/marc/bibliographic/bd044.html">MARC 044</a><a href="https://access.rdatoolkit.org/PolicyStatement/Index?externalId=en-US_ala-0bd84b44-ab99-3250-b777-26927ba54e00">RDA Toolkit — سياسة LC-PCC لبيان المسؤولية</a></p>
+<p class="note">تُسجَّل سنة منح الدرجة في سياق 502 وسنة النشر أو الإنتاج في سياق 264 عند انطباقه. للمخطوط افصل الأحداث وتواريخها، وأثبت الأساس لأي تاريخ تقريبي وفق سياسة الوصف.</p>
+<p class="links actions"><a href="#step-11">الخطوة التالية <bdi>11</bdi></a><a href="#step-05">الخطوة <bdi>05</bdi></a></p></div></details><details class="step" id="step-11">
+<summary><bdi>11</bdi> الوصف المادي والملاحظات</summary>
+<div class="content"><p><strong>داخل الخطوة.</strong> يفحص تتابع الصفحات أو المجلدات والرسوم والأبعاد أو خصائص الملف. يسجّل 300 و336 و337 و338 بحسب الشكل، و500 للملاحظة العامة و504 للمراجع و520 لملخص تدعمه مواد الكتاب عند انطباقها. يراجع التسلسل 490/8XX إذا وجد.</p>
+<p><strong>الدليل ومصدر القرار.</strong> النسخة، آخر صفحة مرقمة، الفهرس الداخلي، قائمة المراجع ومقدمة الكتاب. تُستخدم تعليمات MARC وقوائم المصطلحات المعتمدة.</p>
+<p><strong>المخرج ومتى نعيد النظر.</strong> وصف وملاحظات موثقة. إذا غاب دليل العدد أو الأبعاد، يطلب فحص النسخة أو يترك الحقل معلقًا بحسب السياسة.</p>
+<p class="links"><a href="https://www.loc.gov/marc/bibliographic/">مواصفة MARC 21 الببليوغرافية</a><a href="https://www.loc.gov/marc/bibliographic/bd300.html">MARC 300</a><a href="https://www.loc.gov/marc/bibliographic/bd336.html">MARC 336</a><a href="https://www.loc.gov/marc/bibliographic/bd337.html">MARC 337</a><a href="https://www.loc.gov/marc/bibliographic/bd338.html">MARC 338</a><a href="https://www.loc.gov/marc/bibliographic/bd500.html">MARC 500</a><a href="https://www.loc.gov/marc/bibliographic/bd504.html">MARC 504</a><a href="https://www.loc.gov/marc/bibliographic/bd520.html">MARC 520</a></p>
+<p class="note">في المخطوط راجع عدد الأوراق مقابل الصفحات، وفي الرقمي تحقق من اكتمال الملف قبل اعتماده دليلاً للامتداد. أي ملخص مولَّد يُسنَد إلى مقتطفات محددة أو يُستبعد إذا تعذر تدقيقه.</p>
+<p class="links actions"><a href="#step-12">الخطوة التالية <bdi>12</bdi></a></p></div></details><details class="step" id="step-12">
+<summary><bdi>12</bdi> تحليل الموضوع والرؤوس</summary>
+<div class="content"><p><strong>داخل الخطوة.</strong> يقرأ المحتويات والمقدمة والملخص وعيّنة من الفصول لتحديد الموضوع الغالب وما يستحق الإتاحة. يطابق الصيغة والتفريعات في LCSH. يستخدم 600 للشخص موضوعًا، و650 للموضوع العام، و651 أو 655 عند انطباقهما. يلتزم بسقف 650 المحلي حتى أربعة رؤوس مبررة.</p>
+<p><strong>الدليل ومصدر القرار.</strong> النص وLCSH عبر LC Linked Data وSubject Headings Manual. يستند في 043 إلى موضوع التغطية الجغرافية، ويُفصل عن 044 الخاص ببلد النشر أو الإنتاج.</p>
+<p><strong>المخرج ومتى نعيد النظر.</strong> قائمة رؤوس مع سبب الاختيار ودليل الصيغة. إذا ظهر أن نوع الكتاب نقد لعمل معين، يعود إلى 06 ويختبر إدخال الشخص والعمل في الرأس المناسب وفق الدليل.</p>
+<p class="links"><a href="https://id.loc.gov/authorities/subjects.html">رؤوس الموضوعات LCSH</a><a href="https://www.loc.gov/aba/publications/FreeSHM/freeshm.html">دليل رؤوس الموضوعات LC Subject Headings Manual</a><a href="https://www.loc.gov/marc/bibliographic/bd600.html">MARC 600</a><a href="https://www.loc.gov/marc/bibliographic/bd650.html">MARC 650</a><a href="https://www.loc.gov/marc/bibliographic/bd043.html">MARC 043</a><a href="https://www.loc.gov/marc/bibliographic/bd044.html">MARC 044</a></p>
+<p><strong>في BIBFRAME.</strong> تُربط الموضوعات والأشخاص والأعمال موضوع الدراسة بمعرّفات الاستناد حيث تُطابق، مع مراجعة التفريعات والمفردات. <a href="#bf-rules">قواعد التمثيل والتحقق</a></p><p class="note">لكل رأس موضوعي شاهد عن المحتوى، ومرجع لصيغة الرأس، وتعليل للتفريع عند استخدامه. غياب تسجيلة مطابقة لا يثبت جواز اختراع رأس أو معرّف استنادي.</p>
+<p class="links actions"><a href="#step-13">الخطوة التالية <bdi>13</bdi></a><a href="#step-06">الخطوة <bdi>06</bdi></a></p></div></details><details class="step" id="step-13">
+<summary><bdi>13</bdi> تصنيف مكتبة الكونغرس 050</summary>
+<div class="content"><p><strong>داخل الخطوة.</strong> يختار الفئة من موضوع الكتاب وطبيعته، ثم يراجع الجدول وتعليمات التصنيف والرفّ وأرقام المواد المماثلة. يتحقق من رقم الصنف |a ورقم المادة |b عند انطباقه. عند ترجمة عربية مثبتة يختبر شروط G 150 وF 177 قبل إلحاق 125 بـCutter الأصل. لا يضيف اللاحقة للأصل العربي. يضبط مصدر التعيين في المؤشر الثاني: 0 لرقم عيّنته LC وثبت نقله، و4 لتعيين جهة أخرى.</p>
+<p><strong>الدليل ومصدر القرار.</strong> جداول LCC، وClassification Web عند توافر الوصول، ودليل التصنيف والرفّ، وتسجيلة LC المطابقة عند النقل.</p>
+<p><strong>المخرج ومتى نعيد النظر.</strong> رقم 050 متحقق مع موضعه في الجدول ومصدره. إذا اقترح النموذج رقمًا بلا دليل، يبقى اقتراحًا للمراجعة. إذا تعارضت الفئة مع طبيعة الكتاب يعود إلى 06 و12.</p>
+<p class="links"><a href="https://www.loc.gov/aba/cataloging/classification/">جداول LCC وتعليمات الرفّ</a><a href="https://www.loc.gov/cds/classweb/">Classification Web</a><a href="https://www.loc.gov/aba/publications/FreeCSM/F177.pdf">F 177 — تصنيف الترجمات</a><a href="https://www.loc.gov/aba/publications/FreeCSM/G150.pdf">G 150 — جدول Cutter للترجمات</a><a href="https://www.loc.gov/marc/bibliographic/bd050.html">MARC 050</a></p>
+<p><strong>في BIBFRAME.</strong> يُحفظ رقم LCC ونطاقه وقواعد Cutter ومصدر التعيين وفق تحويل 050، وتُراجع خصائص رقم المادة عند انطباقها. <a href="#bf-rules">قواعد التمثيل والتحقق</a></p><p class="note">تُحفظ الإحالة إلى الجدول وقاعدة بناء رقم المادة. تُطبق لاحقة 125 فقط للترجمة العربية عند انطباق G 150، ومنها وجود عنوان مفضّل مع اللغة والمدخل تحت اسم شخص أو عنوان، مع مراعاة تعليمات الفئة وF 177.</p>
+<p class="links actions"><a href="#step-14">الخطوة التالية <bdi>14</bdi></a><a href="#step-06">الخطوة <bdi>06</bdi></a><a href="#step-08">الخطوة <bdi>08</bdi></a><a href="#step-12">الخطوة <bdi>12</bdi></a></p></div></details><details class="step" id="step-14">
+<summary><bdi>14</bdi> تصنيف ديوي 082</summary>
+<div class="content"><p><strong>داخل الخطوة.</strong> يحدّد التخصص الذي عولج فيه الموضوع، ثم يراجع المدخل النسبي في WebDewey والسلم وتعليمات الشمول والاستبعاد والجداول المساعدة. يبني الرقم عند السماح بالبناء ويوثّق مساره. يضبط المؤشر الأول لنوع الطبعة والثاني لمصدر التعيين بحسب MARC، ويوثق مرجع الطبعة في |2 وفق الحقل.</p>
+<p><strong>الدليل ومصدر القرار.</strong> WebDewey أو جداول ديوي المعتمدة لدى المؤسسة. يُتحقق من الرقم المنقول بمقارنة مصدر التعيين والطبعة والسجل المطابق.</p>
+<p><strong>المخرج ومتى نعيد النظر.</strong> رقم 082 مع دليل من ديوي. إذا لم يتيسر الوصول للجداول يبقى الرقم المنقول أو المقترح معلَّمًا بحالته، ويعود إلى 12 عند غموض زاوية التخصص.</p>
+<p class="links"><a href="https://www.oclc.org/en/dewey/webdewey.html">OCLC WebDewey</a><a href="https://www.loc.gov/marc/bibliographic/bd082.html">MARC 082</a><a href="https://search.worldcat.org/">WorldCat</a></p>
+<p><strong>في BIBFRAME.</strong> يُمثَّل ديوي بوصفه تصنيفًا مستقلًا مع رقم الطبعة ومصدر التعيين وفق تحويل 082. <a href="#bf-rules">قواعد التمثيل والتحقق</a></p><p class="note">وثّق نسخة ديوي وتاريخ الرجوع وتعليمات بناء الرقم عند البناء ومصدر تعيين الرقم المنقول. إذا تعذر الوصول إلى الجدول أو الاستناد المؤسسي، اعرض الحالة كما هي في <a href="#evidence">طابور الاعتماد</a>.</p>
+<p class="links actions"><a href="#step-15">الخطوة التالية <bdi>15</bdi></a><a href="#step-12">الخطوة <bdi>12</bdi></a></p></div></details><details class="step" id="step-15">
+<summary><bdi>15</bdi> تجميع MARC 21 وBIBFRAME</summary>
+<div class="content"><p><strong>داخل الخطوة.</strong> يولّد LDR و008 ويثبت 040 من بيانات الوكالة الحقيقية وسياسة الوصف. يرتب الحقول ويطبق المؤشرات والحقول الفرعية والتكرار. يراجع 020 و041 و043 و044 و050 و082 و1XX و240 و245 و250 و264 و300 و33X و5XX و6XX و7XX حسب الانطباق. يضيف 977 فقط وفق تعريف محلي معتمد. يربط كل عنصر مهم بدليله في سجل المراجعة.</p>
+<p><strong>الدليل ومصدر القرار.</strong> المواصفة الكاملة لـMARC 21، وأكواد البلدان واللغات والهيئات، وملف المؤسسة الخاص بالحقول المحلية.</p>
+<p><strong>المخرج ومتى نعيد النظر.</strong> مسوّدة قابلة للتحرير وسجل أدلة لكل حقل مهم، مع حصر البيانات الناقصة. لا تُنشأ قيمة من مجرد كون الحقل مطلوبًا في القائمة.</p>
+<p class="links"><a href="https://www.loc.gov/marc/bibliographic/">مواصفة MARC 21 الببليوغرافية</a><a href="https://www.loc.gov/marc/bibliographic/bdleader.html">MARC Leader</a><a href="https://www.loc.gov/marc/bibliographic/bd008b.html">MARC 008 للكتب</a><a href="https://www.loc.gov/marc/bibliographic/bd040.html">MARC 040</a><a href="https://www.loc.gov/marc/marcdocz.html">قوائم أكواد MARC</a></p>
+<p><strong>في BIBFRAME.</strong> يشتق رسم RDF من وصف الكتاب نفسه، أو من تسجيلة MARCXML المقابلة عبر تحويل موثّق. يطبق ملف النوع المعتمد وجداول التحويل المثبتة الإصدار، ويولّد روابط Work وInstance وItem عند انطباقها، ويسجّل الاستثناءات في تقرير التحويل. <a href="#bf-rules">قواعد التمثيل والتحقق</a></p><p class="note">تُفحص 006 و007 عند انطباقهما، وتُضبط 001/003 وبقية معرّفات السجل وفق سياسة النظام المستقبِل. يربط 880 عبر |6 عند اختيار سياسة التمثيل الخطي المزدوج. يمكن تسجيل أصل البيانات في حقول MARC التي تدعمه أو عبر <a href="https://www.loc.gov/marc/bibliographic/bd883.html">883</a> وفق ملف المؤسسة، مع حفظ الشواهد الكاملة داخليًا.</p>
+<p class="links actions"><a href="#step-16">الخطوة التالية <bdi>16</bdi></a></p></div></details><details class="step" id="step-16">
+<summary><bdi>16</bdi> الفحص الآلي ومراجعة الاتساق</summary>
+<div class="content"><p><strong>داخل الخطوة.</strong> يفحص طول LDR و008، وصلاحية المؤشرات والحقول الفرعية، والتكرار والبنية والترميز. يقارن 245 مع 1XX و264 مع 008، و041 مع لغة 008 وحالة الترجمة و240 عند وجوده، ويراجع استقلال 050 و082. يختبر اكتشاف التكرار وصلاحية عيّنة عربية عند التحويل وفق إعداد الأداة.</p>
+<p><strong>الدليل ومصدر القرار.</strong> مواصفة MARC 21 وأداة MarcEdit أو مدقّق متاح وفق ملف المؤسسة. صحة البنية تُفحص منفصلة عن صحة المحتوى.</p>
+<p><strong>المخرج ومتى نعيد النظر.</strong> تقرير أخطاء وتحذيرات. الخطأ البنيوي يعود إلى 15، وخطأ اللغة إلى 08، وخطأ التصنيف إلى 13 أو 14. غياب النص أو ضعف الدليل يعود إلى الخطوة التي أُنشئ فيها الادعاء.</p>
+<p class="links"><a href="https://www.loc.gov/marc/bibliographic/">مواصفة MARC 21 الببليوغرافية</a><a href="https://marcedit.reeset.net/">MarcEdit</a></p>
+<p><strong>في BIBFRAME.</strong> يقرأ ملف RDF بمدقّق، ويتحقق من أنواع العقد وروابطها وملف التطبيق، ثم يقارن هوية الطبعة والعنوان والأدوار والنشر والموضوعات والتصنيفات بالوصف الذي تولّدت منه الصيغتان. <a href="#bf-rules">قواعد التمثيل والتحقق</a></p><p class="note">شغّل فحص البنية وفحص الشواهد واتساق الهوية والحقوق كلًا على حدة. تأكد من أن الحقل المطلوب موجود ومدعوم أو يحمل حالة مانعة مُفسَّرة. للمسارات الإضافية اختبر اتساق الدرجة أو رقم الحفظ وعلاقة الرابط ونوع التجسيد.</p>
+<p class="links actions"><a href="#step-17">الخطوة التالية <bdi>17</bdi></a><a href="#step-08">الخطوة <bdi>08</bdi></a><a href="#step-13">الخطوة <bdi>13</bdi></a><a href="#step-14">الخطوة <bdi>14</bdi></a><a href="#step-15">الخطوة <bdi>15</bdi></a></p></div></details><details class="step" id="step-17">
+<summary><bdi>17</bdi> المراجعة البشرية والاعتماد</summary>
+<div class="content"><p><strong>داخل الخطوة.</strong> يعرض للمفهرس المسوّدة بجانب الأدلة وخلافات المصادر، ويبيّن ما هو متحقق أو منقول أو مقترح أو معلّق أو غير منطبق. يراجع المفهرس هوية الطبعة، واختيار 100/700/600، واللغة و050 و082 والرؤوس. يوثّق قراره وتعديلاته وإصدار التسجيلة.</p>
+<p><strong>الدليل ومصدر القرار.</strong> الكتاب والروابط الاستنادية والجداول المذكورة في الخطوات المختصة، وتعليمات المؤسسة للاعتماد.</p>
+<p><strong>المخرج ومتى نعيد النظر.</strong> قرار اعتماد أو إرجاع إلى خطوة محددة. التصنيف الذي تعذّر التحقق منه يبقى معلّقًا وفق السياسة، ولا يظهر بوصفه متحققًا.</p>
+<p class="links"><a href="https://access.rdatoolkit.org/PolicyStatement/Index?externalId=en-US_ala-0bd84b44-ab99-3250-b777-26927ba54e00">RDA Toolkit — سياسة LC-PCC لبيان المسؤولية</a><a href="https://www.loc.gov/marc/bibliographic/">مواصفة MARC 21 الببليوغرافية</a><a href="https://www.loc.gov/aba/cataloging/classification/">جداول LCC وتعليمات الرفّ</a><a href="https://www.oclc.org/en/dewey/webdewey.html">OCLC WebDewey</a></p>
+<p><strong>في BIBFRAME.</strong> يعرض للمفهرس معاينة الصيغتين وسجل الفروق. إذا تغيَّر قرار فهرسة، تُنشأ مراجعة جديدة للوصف، وتُعاد توليد الصيغ المتأثرة وفحصها قبل اعتماد الإصدار الجديد. <a href="#bf-rules">قواعد التمثيل والتحقق</a></p><p class="note">يعرض الطابور سطرًا لكل حالة تستلزم قرارًا مع القيمة والشاهد والقاعدة ورابط خطوة الرجوع. يجتاز الإصدار المراجعة عند معالجة الموانع وتوقيع المفهرس المخوّل عليه. راجع <a href="#approval">شروط الاعتماد</a>.</p>
+<p class="links actions"><a href="#step-18">الخطوة التالية <bdi>18</bdi></a><a href="#step-05">الخطوة <bdi>05</bdi></a><a href="#step-06">الخطوة <bdi>06</bdi></a><a href="#step-07">الخطوة <bdi>07</bdi></a><a href="#step-12">الخطوة <bdi>12</bdi></a><a href="#step-13">الخطوة <bdi>13</bdi></a><a href="#step-14">الخطوة <bdi>14</bdi></a><a href="#step-16">الخطوة <bdi>16</bdi></a></p></div></details><details class="step" id="step-18">
+<summary><bdi>18</bdi> التصدير والأرشفة</summary>
+<div class="content"><p><strong>داخل الخطوة.</strong> يخرج MRK بترميز UTF-8 وفق ملف العرض المطلوب: =TAG ومؤشرات مصطفّة و| للحقول الفرعية. يتحقق من طريقة قبول فاصل | في مسار MarcEdit الفعلي، ويولّد نسخة بفاصل $ عند حاجة أداة الاستيراد إليه. يعرض خيار MARC 21 أو BIBFRAME 2.0 أو الصيغتين معًا. يحفظ الوصف المعتمد وسجل أدلته ويصدر الصيغة المختارة وفق ملفها. عند اختيار الصيغتين، تربط الحزمة كل ملف بمعرّف الوصف وإصداره وتضم نتيجة فحص كل صيغة وتقرير التحويل. يُجهَّز CSV عند طلبه. يختبر إعادة الفتح أو الاستيراد في بيئة اختبار قبل أي كتابة إنتاجية. يقتصر CSV إن طُلب على الأعمدة المتفق عليها مع توثيق الحقول المتكررة وكيفية تمثيلها.</p>
+<p><strong>الدليل ومصدر القرار.</strong> إعدادات MarcEdit وملف الاستيراد المحلي في Symphony، ومواصفات تحويل LC إلى BIBFRAME عند الحاجة.</p>
+<p><strong>المخرج ومتى نعيد النظر.</strong> حزمة تصدير مع رقم إصدار وتقرير فحص. عند فقد حرف أو تغير مؤشر يعود إلى 15 و16. اعتماد التصدير يخص النسخة التي راجعها المفهرس.</p>
+<p class="links"><a href="https://marcedit.reeset.net/">MarcEdit</a><a href="https://www.loc.gov/marc/bibliographic/">مواصفة MARC 21 الببليوغرافية</a><a href="https://www.loc.gov/bibframe/mtbf/">مواصفات تحويل MARC إلى BIBFRAME</a></p>
+<p class="links"><a href="#formats">خيارات التصدير</a><a href="#bf-rules">قواعد BIBFRAME</a></p><p class="note">يرتبط كل ملف معرفيًا بإصدار الوصف الموقّع والصيغة المقصودة. تُحفظ المخرجات المعتمدة على حدة عن الصور والسجلات المقيّدة. بعد تصحيح الوصف، يتوقف تصدير الإصدار الجديد إلى أن تُعاد فحوصه ويُعتمد.</p>
+<p class="links actions"><a href="#map">العودة إلى الخريطة</a><a href="#example">آخر محطة · المثال التطبيقي</a><a href="#step-15">الخطوة <bdi>15</bdi></a><a href="#step-16">الخطوة <bdi>16</bdi></a></p></div></details></section>
+
+<section id="evidence"><h2>أدلة الحقول واعتماد المفهرس</h2>
+<p class="note"><strong>شرط التصدير.</strong> يُثبّت ملف التطبيق قواعد RDA المعتمدة والحقول المطلوبة لكل نوع ونسخة قواعد التحقق وتاريخها. أي قيمة تكتبها الآلة تحتاج شاهدًا حقيقيًا أو قاعدة معلنة تعمل على مدخلات مثبتة. نتيجة بحث ناقصة أو ثقة النموذج تصلحان لتوجيه الفحص. تُطلب موافقة المفهرس المخوّل على إصدار محدد بعد فحص الأدلة والموانع.</p>
+<details id="field-evidence"><summary>ماذا يحتفظ به سجل الأدلة؟</summary><div class="content">
+<ul>
+<li><strong>الهدف والقيمة.</strong> معرّف المورد وإصداره، والحقل والحقل الفرعي أو العنصر المقصود، والقيمة كما وردت والقيمة المنظّمة، إن اختلفتا.</li>
+<li><strong>الشاهد المباشر.</strong> صورة موضّحة الموضع أو مقتطف، أو رابط ثابت مع رقم تسجيلة ومعرّف المصدر والحقل المقابل. لكل شاهد تاريخ رجوع، وبيانات الحفظ اللازمة للمراجعة ضمن حقوق الإتاحة.</li>
+<li><strong>نوع الإثبات.</strong> نقل من النسخة، أو نقل من سجل مطابق، أو اختيار استنادي، أو استنتاج قائم على أدلة، أو قيمة مشتقة بقاعدة. مثال القاعدة الحاسوبية هو فحص رقم تحقق ISBN أو حساب مؤشر الفرز وفق النص الفعلي.</li>
+<li><strong>قرار قابل للتتبع.</strong> مرجع القاعدة وإصدارها، والأداة وإصدارها أو إعدادها عندما يؤثر في النتيجة، وحالة التحقق وتعليلها، والقيمة السابقة والجديدة وهوية المراجع ووقت القرار. يُثبت اختلاف المصادر قبل حسمه، ويُحفظ القرار مع إصدار الوصف.</li>
+<li><strong>مصدر الترجيح يتغير حسب العنصر.</strong> نسخة المورد للنقل، وسجل الجامعة للدرجة مع شاهد الرسالة، والجهة الحافظة لهوية نسخة المخطوط، وملفات الاستناد للأسماء والرؤوس، والجداول للتصنيف. اتفاق فهرسين ناقلين عن سجل واحد يُسجّل باعتباره مصدرًا مشتركًا.</li>
+</ul><p class="links"><a href="https://www.loc.gov/marc/bibliographic/bd883.html">MARC 883 — مصدر البيانات الوصفية</a><a href="https://www.loc.gov/marc/bibliographic/bdapndxj.html">MARC — ملحق J لمصدر البيانات</a><a href="#tools">المصادر وأدوات التحقق</a></p></div></details>
+<details id="approval"><summary>متى يمرّ السجل ومتى يعود إلى خطوة سابقة؟</summary><div class="content">
+<div class="table-wrap"><table><thead><tr><th scope="col">حالة الحقل</th><th scope="col">عرضها والإجراء</th></tr></thead><tbody>
+<tr><td>متحقق</td><td>شاهد ملائم للعنصر أو قاعدة قابلة لإعادة التشغيل على مدخلات ثابتة. يظهر في ملخص الاعتماد ويمكن فتح دليله.</td></tr>
+<tr><td>منقول بانتظار المطابقة، أو مقترح</td><td>يبقى في المسوّدة. يَطلب النظام شاهدًا أو قرارًا مؤسسيًا قبل تحوّله إلى قيمة قابلة للتصدير. يمكن إغفال الحقل الاختياري إذا سمح الملف ووثّق سبب الإغفال.</td></tr>
+<tr><td>متعارض أو معلّق</td><td>يظهر الشاهدان أو سبب النقص مع خطوة العودة. اختلاف هوية المورد أو تجسيده، أو غياب دليل لحقل مطلوب، أو خطأ بنيوي، أو حقوق إتاحة غير محسومة في البيانات المرشحة للنشر يوقف الإخراج المعني.</td></tr>
+<tr><td>غير منطبق</td><td>يُبيَّن شرط الانطباق وسبب إغفال الحقل. يُقبل ترميز المجهول في المواضع التي تجيزه المواصفة وسياسة المؤسسة، مع تسجيل المقصود.</td></tr>
+</tbody></table></div>
+<p>توفر شاشة المفهرس عرضًا موجزًا لكل سجل يتضمن الهوية والتجسيد والحقول الحرجة وتغييرات المسوّدة والتعارضات. في الكتاب تُبرز <bdi>245</bdi> والأدوار وبيانات الطبعة والرؤوس و<bdi>050</bdi> و<bdi>082</bdi>، وفي الرسالة درجة المنح والجهة، وفي المخطوط رقم الحفظ والنسبة وتاريخ النسخ. يُتاح فتح الدليل الأصلي لكل قرار.</p>
+<p>يوقّع المفهرس على الإصدار والصيغ التي راجعها. أي تغيير في القيم الموقَّعة ينشئ إصدارًا جديدًا ويعيد الفحص والاعتماد. يُحفظ سجل التغييرات وسبب أي قرار، وتُمرَّر الحقول الاختيارية المحذوفة وفق الملف مع سبب حذفها.</p>
+<p class="links"><a href="#step-16">الفحص الآلي</a><a href="#step-17">قرار الاعتماد</a><a href="#step-18">التصدير</a></p></div></details>
+<details id="tools"><summary>المصادر والأدوات الفعلية وطريقة استخدامها</summary><div class="content">
+<div class="table-wrap"><table><thead><tr><th scope="col">الأداة أو المصدر</th><th scope="col">ما يُتحقق منه وما يُحفظ</th></tr></thead><tbody>
+<tr><td>النسخة وأداة OCR أو قارئ PDF</td><td>النقل والموضع ودقة القراءة. يُحتفظ بمعرّف الصفحة أو الورقة وصورة الدليل والقراءة المشكوك فيها، ويراجع المتخصص النص اليدوي عند الحاجة.</td></tr>
+<tr><td>الفهرس المحلي، LC، المكتبة البريطانية، WorldCat، الفهرس العربي الموحد</td><td>التكرار ومرشحو المطابقة. يحفظ معرّف السجل والحقول المستفادة والاستعلام وحالة الوصول. واجهة WorldCat البرمجية تخضع لأهلية واشتراك وشروط OCLC. يُستخدم البحث اليدوي المصرّح به حيث لا يتوفر اتصال آلي.</td></tr>
+<tr><td>مستودع الجامعة أو فهرس الجهة الحافظة</td><td>الدرجة والجهة والنسخة المودعة، أو هوية المخطوط ورقم حفظه وصورته. تُراجع الإتاحة وحقوق استخدام أي ملف أو رابط.</td></tr>
+<tr><td>LC Linked Data وRDA Toolkit ودليل LC–PCC</td><td>الصور الاستنادية والمفردات وقاعدة الوصف. تثبت الأداة معرّف الاستناد، ويثبت ملف التطبيق قاعدة الوصف وإصدارها والسياسة المعتمدة.</td></tr>
+<tr><td>جداول LCC وClassification Web وWebDewey</td><td>موضع التصنيف وقاعدة التعيين وإصدار الجدول. يُفرّق بين تعيين موثق من الجدول ونقل رقم من سجل مطابق. يُوثَّق تعذّر الوصول ويُحال التعيين المطلوب إلى المفهرس.</td></tr>
+<tr><td>MarcEdit ومدقّق RDF وبيئة اختبار Symphony</td><td>بنية التصدير، وقراءة النص العربي، ومقابلات التحويل، وسلوك ملف الاستيراد عند اختباره. يُرفق اسم الأداة وإصدارها ونتيجتها في سجل الاختبار.</td></tr>
+</tbody></table></div>
+<p class="links"><a href="https://catalog.loc.gov/">فهرس LC</a><a href="https://www.oclc.org/developer/api/oclc-apis/worldcat-search-api.en.html">OCLC — شروط واجهة WorldCat</a><a href="https://id.loc.gov/">LC Linked Data</a><a href="https://access.rdatoolkit.org/">RDA Toolkit</a><a href="https://www.loc.gov/aba/rda/mgd/">دليل LC–PCC</a><a href="https://www.loc.gov/cds/classweb/">Classification Web</a><a href="https://www.oclc.org/en/dewey/webdewey.html">WebDewey</a><a href="https://marcedit.reeset.net/">MarcEdit</a></p></div></details>
+</section>
+<section id="formats">
+<h2>تسجيلة واحدة بخيارين للتصدير</h2>
+<p>تُوصف النسخة وتُراجع وفق RDA وسياسة المؤسسة، ثم تُحفظ عناصرها وأدلتها ومعرّفها وإصدارها في وصف ببليوغرافي واحد. يُشتق من الإصدار المعتمد ملف <bdi>MARC 21</bdi>، أو رسم <bdi>BIBFRAME 2.0</bdi>، أو الملفان معًا. الخيارات أدناه تعرض قواعد المسار المختار.</p>
+<div class="format-selector">
+<fieldset><legend>اعرض مسار التصدير</legend>
+<label><input type="radio" name="output-format" value="marc" aria-controls="format-marc format-bf"> <bdi>MARC 21</bdi></label>
+<label><input type="radio" name="output-format" value="bibframe" aria-controls="format-marc format-bf"> <bdi>BIBFRAME 2.0</bdi></label>
+<label><input type="radio" name="output-format" value="both" aria-controls="format-marc format-bf" checked> الصيغتان معًا</label>
+</fieldset>
+<div class="format-grid">
+<article class="format-card" id="format-marc"><h3><bdi>MARC 21</bdi></h3><ul>
+<li>هيكل التسجيلة الببليوغرافية حسب MARC 21، بما فيه الحقول الثابتة والمتغيّرة، والمؤشرات، والحقول الفرعية والتكرار. تُطبّق إعدادات المؤسسة على الحقول المحلية مثل <bdi>977</bdi>.</li>
+<li>ملف <bdi>MRK UTF-8</bdi> بالصيغة المطلوبة للمراجعة. تُنتج نسخة استيراد وفق مواصفات النظام بعد اختبار الفاصل والترميز.</li>
+</ul><p class="links"><a href="#step-15">قواعد بناء التسجيلة</a><a href="#step-16">الفحص الآلي</a><a href="https://www.loc.gov/marc/bibliographic/">مواصفة MARC 21</a></p></article>
+<article class="format-card" id="format-bf"><h3><bdi>BIBFRAME 2.0</bdi></h3><ul>
+<li>رسم بيانات مترابطة يصف <bdi>Work</bdi> و<bdi>Instance</bdi>، ويضيف <bdi>Item</bdi> عند توفّر بيانات مقتنيات فعلية، و<bdi>Hub</bdi> عند انطباق ملف التطبيق.</li>
+<li>ملف <bdi>RDF/XML</bdi> افتراضيًا في هذا التصميم. يمكن اختيار <bdi>Turtle</bdi> أو <bdi>JSON-LD</bdi> إذا قبله النظام المستقبِل، مع اختبار تكافؤ رسم RDF.</li>
+</ul><p class="links"><a href="#bf-rules">قواعد BIBFRAME وخريطة المقابلات</a><a href="#step-16">فحص RDF</a></p></article>
+</div></div>
+<details id="bf-rules"><summary>قواعد BIBFRAME 2.0 للكتب وخريطة مقابلات MARC 21</summary>
+<div class="content">
+<h3>الكيانات والروابط</h3>
+<ul>
+<li><strong><bdi>Work</bdi> · العمل.</strong> يصف المحتوى الفكري. تُحفظ عند المستوى المناسب في ملف التطبيق اللغة والموضوع والمساهمات والعلاقة بالعمل الأصلي.</li>
+<li><strong><bdi>Instance</bdi> · التجسيد.</strong> يصف الطبعة أو الشكل المنشور، ببيانات مثل الناشر والتاريخ وISBN والخصائص المادية. تربط <bdi><code>bf:instanceOf</code></bdi> التجسيد بالعمل المناسب. قد يرتبط بالعمل أكثر من تجسيد، مثل المطبوع والإلكتروني.</li>
+<li><strong><bdi>Item</bdi> · النسخة الفردية.</strong> يُنشأ عند توافر بيانات نسخة مملوكة فعلًا، مثل المؤسسة الحائزة والموقع والباركود. تربط <bdi><code>bf:itemOf</code></bdi> النسخة بتجسيدها. تُراجع صلاحية نشر بيانات المقتنيات وفق سياسة المؤسسة.</li>
+<li><strong><bdi>Hub</bdi> · محور الربط.</strong> كيان يستخدمه تطبيق مكتبة الكونغرس في حالات محددة لربط أو تجميع أوصاف الأعمال. يُستخدم عند انطباق قواعد ملف التطبيق، ومنها بعض حالات العناوين المفضلة وعلاقات الأعمال.</li>
+<li><strong>المعرّفات والمصادر.</strong> تُسك معرّفات محلية ثابتة ضمن نطاق المؤسسة وفق سياسة إدارة المعرّفات، وتُربط معرّفات الاستناد الخارجية بعد التحقق من الهوية. عند غياب معرّف مؤكد، تُحفظ التسمية وفق ملف التطبيق وتُعلم الحالة. تُحفظ وسوم اللغة والنصوص العربية والبدائل وفق الملف، مع استخدام <bdi><code>@ar</code></bdi> لقيمة RDF عربية حيث ينطبق. تسجّل بيانات الإدارة والمصدر وفق القواعد، وتُرفق الأدلة التفصيلية وتقرير التحويل بحزمة التصدير.</li>
+</ul>
+<h3>مقابلات الحقول في نطاق فهرسة الكتب</h3>
+<p>هذا الجدول دليل لاتخاذ القرار. يُختار مسار التحويل في التنفيذ من جداول مكتبة الكونغرس وفق الحقل والمؤشرات والحقول الفرعية والسياق. يثبَّت إصدار جداول التحويل وملف التطبيق مع كل عملية تصدير.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">MARC 21</th><th scope="col">تمثيل BIBFRAME وقاعدة التحقق</th></tr></thead><tbody>
+<tr><td><bdi>LDR / 008 / 040</bdi></td><td>تُوزّع القيم على نوع الموارد وخصائص المحتوى والتجسيد وبيانات الإدارة، بحسب موضع الرمز وقاعدة التحويل. تُراجع لغة الوصف في <bdi>040</bdi> ولغة المحتوى كل على حدة. تُسجّل القيم التي لا تحملها الصيغة الثانية في تقرير التحويل.</td></tr>
+<tr><td><bdi>020</bdi></td><td>معرّف <bdi>ISBN</bdi> للتجسيد الموافق، عادة عبر <bdi><code>bf:identifiedBy</code></bdi> وعقدة <bdi><code>bf:Isbn</code></bdi>. يُحفظ وصف الرقم وحالته وفق قاعدة التحويل، ويُفصل رقم الطبعة الرقمية عن رقم المطبوع.</td></tr>
+<tr><td><bdi>041 / 043 / 044</bdi></td><td>ترميز لغة المحتوى والأصل، والتغطية الجغرافية للموضوع، وبلد النشر أو الإنتاج بحسب قواعد كل حقل. يُفصل موضع النشر عن المكان الذي يتناوله الكتاب. تُستخدم مفردات موثّقة عند توفرها.</td></tr>
+<tr><td><bdi>050 / 082</bdi></td><td>عقدتا تصنيف مستقلتان عبر <bdi><code>bf:classification</code></bdi> وفق مواصفة التحويل، من النوعين <bdi><code>bf:ClassificationLcc</code></bdi> و<bdi><code>bf:ClassificationDdc</code></bdi>. تُراجع <bdi><code>bf:classificationPortion</code></bdi>، ورقم المادة وبيانات الطبعة والمصدر وفق قاعدة الحقل عند وجودها. يبقى رقم تصنيف الكونغرس مختلفًا عن رقم رفّ نسخة بعينها.</td></tr>
+<tr><td><bdi>1XX / 7XX</bdi></td><td>تُمثَّل مسؤوليات الأشخاص والهيئات بعقد المساهمة والفاعل والدور، مثل <bdi><code>bf:contribution</code></bdi> و<bdi><code>bf:agent</code></bdi> و<bdi><code>bf:role</code></bdi>. تُميَّز المساهمة الرئيسة وفق القاعدة. إدخالات <bdi>7XX</bdi> التي تصف أعمالًا مرتبطة تُعالج كعلاقات أعمال عند انطباقها.</td></tr>
+<tr><td><bdi>130 / 240 / 245 / 246 / 880</bdi></td><td>تُفصل عناوين العمل المفضلة عن عنوان الطبعة المنقول والعناوين البديلة. يُحفظ بيان المسؤولية المنقول، وتُراجع صلة الترجمة وعنوان الأصل واللغة، وتُعامل الصيغ الخطية المرتبطة وفق ملف التطبيق. مؤشّر الفرز في MARC له ما يقابله بحسب قاعدة التحويل، ولا يحذف أداة التعريف من النص المصدر.</td></tr>
+<tr><td><bdi>250 / 264</bdi></td><td>بيان الطبعة على <bdi>Instance</bdi>، وبيانات الإتاحة أو النشر عبر <bdi><code>bf:provisionActivity</code></bdi> بحسب نوع الحدث وقاعدة الحقل. يُحفظ الفرق بين تاريخ النشر وتاريخ حقوق النشر.</td></tr>
+<tr><td><bdi>300 / 336 / 337 / 338 / 490 / 8XX</bdi></td><td>توزيع الوصف المادي ونوع المحتوى والوسيط والحامل بين الكيانات وفق قواعد التحويل. يُفصل بيان السلسلة المنقول عن العلاقة بالسلسلة الاستنادية عند وجودها.</td></tr>
+<tr><td><bdi>500 / 504 / 520 / 600 / 650 / 651 / 655</bdi></td><td>تُحفظ الملاحظات والملخصات والموضوعات والنوع أو الشكل في خصائصها الملائمة. تُربط الهوية الاستنادية عند ثبوتها، وتُحفظ التفريعات حسب قاعدة التحويل. يُراجع الفرق بين الشخص المساهم والشخص موضوع الكتاب.</td></tr>
+<tr><td><bdi>977</bdi> وحقول محلية</td><td>تتطلب خريطة محلية مكتوبة تحدد الغرض والوجهة. يُحفظ الحقل في نسخة MARC وفق سياسة المؤسسة، ويُسجَّل في تقرير التحويل إذا غاب مقابل BIBFRAME معتمد.</td></tr>
+</tbody></table></div>
+<h3>قبول الصيغتين قبل التصدير</h3>
+<ol>
+<li>يُفحص MARC وفق مواصفته، ويُقرأ BIBFRAME بأداة RDF ويُراجع وفق ملف تطبيق نوع المورد. يُستخدم الجدول أعلاه أساسًا للكتب، وتحتاج حقول المسارات الإضافية، ومنها 502 و561 و563 و776 و856، إلى اختبار مقابلها وأثر التحويل في الملف المعتمد. يُستخدم <bdi>SHACL</bdi> إذا اعتمدت المؤسسة أشكال تحقق لهذا الملف.</li>
+<li>تُختبر أنواع الكيانات وروابطها، والخصائص المطلوبة بحسب الملف، وثبات المعرّفات، وترميز النص العربي، وصحة ارتباط الأدوار والموضوعات والتصنيفين بالكيان المعني.</li>
+<li>تُقارن المخرجات على مستوى المعنى باستخدام الوصف المعتمد: هوية الطبعة، والعنوان، والمسؤوليات، والأصل والترجمة، والنشر، وISBN، و050 و082 والرؤوس. تُوثّق الحقول غير المحوّلة وفروق التمثيل المعروفة، وتُوقف الصيغة المتأثرة بخطأ جوهري إلى حين مراجعته. عند اختيار الصيغتين لا تُسجّل الحزمة مكتملة حتى تجتاز الصيغتان الفحص.</li>
+<li>تُعاد القراءة بعد التصدير. يجوز اختبار التحويل العكسي بمواصفات مكتبة الكونغرس للمقارنة، وتظل نسخة MARC الأصلية والأدلة مع الحزمة لأن التحويل قد لا يستعيد جميع العناصر أو التفاصيل المحلية.</li>
+</ol>
+<p class="links"><a href="https://www.loc.gov/bibframe/docs/bibframe2-model.html">نموذج BIBFRAME 2.0</a><a href="https://www.loc.gov/bibframe/docs/">المفردات والإرشادات الرسمية</a><a href="https://www.loc.gov/bibframe/mtbf/">MARC إلى BIBFRAME — LC 3.2</a><a href="https://www.loc.gov/bibframe/bftm/">BIBFRAME إلى MARC — LC 3.2</a><a href="https://www.loc.gov/bibframe/implementation/index.html">أدوات تطبيق مكتبة الكونغرس</a><a href="https://www.w3.org/TR/shacl/">W3C — SHACL</a><a href="#step-18">التصدير والأرشفة</a></p>
+</div></details>
+</section>
+<section id="run"><h2>تنفيذ سير العمل في n8n</h2><p>تصف هذه الصفحة سير العمل ومتطلبات التحقق والاعتماد. تُختبر التوصيلات الفعلية وملفات الاستيراد أثناء تنفيذ الأتمتة.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">الوظيفة</th><th scope="col">الدور المقترح</th></tr></thead><tbody>
+<tr><td>ChatGPT أو نموذج لغوي</td><td>يحلّل النص المستخرج ويقارن الشواهد ويقترح الحقول مع معرّفات الأدلة المسجّلة. عند عدم وجود دليل صالح يرجع بحالة معلَّقة. يتحقق النظام من وجود معرّفات الأدلة ومطابقتها للمورد ومن نتائج الأدوات التي استُدعيت فعلًا.</td></tr>
+<tr><td>n8n أو أداة تنظيم سير عمل</td><td>يستقبل دفعة تصل إلى عشرة موارد، ويُعطي كل مورد حالة مستقلة. يستدعي أدوات البحث المصرّح بها، ويربط نتائجها بالسجل، ويوجه النقص إلى الخطوة المعنية. تستمر بقية السجلات عند تعثر مورد واحد. يستأنف التصدير بعد تحقق النظام من اعتماد الإصدار والصيغ المطلوبة.</td></tr>
+<tr><td>قواعد ومدقّقا MARC وRDF</td><td>تنفّذ فحوص طول 008 والمؤشرات في MARC، وبنية ومفردات RDF وروابطها في BIBFRAME، وتتحقق من أن التصدير مشتق من الوصف المعتمد.</td></tr>
+<tr><td>المفهرس</td><td>المفهرس المخوّل يحسم تعارض المصادر، ويعتمد الإصدار أو يعيده إلى خطوة بعينها. يدير مدير النظام إعدادات الأدوات وصلاحياتها وسجلات التنفيذ. إذا جمع الشخص الدورين، يسجّل قرار الفهرسة بصلاحية الاعتماد.</td></tr>
+</tbody></table></div>
+
+<details id="n8n-gates"><summary>تسلسل التنفيذ وإعادة المحاولة</summary><div class="content">
+<ol>
+<li><strong>الاستلام.</strong> اربط المرفقات بمعرّف المورد وإصداره في الدفعة. خزّن مسار الوصف والصيغ المطلوبة، وحدد الحقول المطلوبة وفق نوع المورد.</li>
+<li><strong>البحث والتحقق.</strong> احفظ رد الأداة وحالته قبل التحليل. «تعذّر الوصول» يعاد فحصه أو يحال لمسار يدوي مصرح به، و«لم يُعثر على نتيجة» يتطلب استعلامًا مُنفَّذًا. تُحتسب بيانات المصادر المشتركة مرة واحدة عند قياس استقلال الأدلة.</li>
+<li><strong>المراجعة.</strong> توقّف عند النقص الحرج أو التعارض، واطلب قرارًا لكل مورد من حساب مخوّل. تحقّق من تطابق إصدار المسودة مع الإصدار الذي راجعه المفهرس عند استئناف التنفيذ.</li>
+<li><strong>التصدير.</strong> استعمل معرّف المورد وإصدار الاعتماد والصيغة لمنع تكرار إنشاء الملف عند إعادة المحاولة. سجّل نتيجة كل صيغة، وتُعاد محاولة الصيغة المتعثرة ضمن الإصدار نفسه بعد فحص سبب التعثر. عند اختيار الصيغتين تبقى الحزمة قيد الإكمال حتى يمر الملفان.</li>
+</ol></div></details>
+<p class="links"><a href="https://docs.n8n.io/">وثائق n8n</a><a href="https://developers.openai.com/api/docs/guides/migrate-to-responses">توثيق Responses API</a><a href="#map">العودة إلى الشبكة</a></p></section>
+
+<section id="study"><h2>تصميم اختبار الدكتوراه</h2>
+<p>يُقاس أثر سير العمل على دقة الكتاب وزمن المراجعة البشرية. تُختبر قابلية تطبيقه على الرسائل والمخطوطات في عينات مستقلة، وتُعرض نتائج كل نوع وفق الحقول المنطبقة عليه.</p>
+<details id="study-plan"><summary>المقارنة وعينة التقييم</summary><div class="content">
+<ul>
+<li>يُعد مفهرسان مستقلان مرجعًا لكل عينة باستخدام الأدلة الأصلية، ويُحسم الاختلاف بقرار موثق. تُجمَّد عينة التقييم قبل ضبط تعليمات النموذج والقواعد، وتُضم كل طبعات العمل المترابطة إلى القسم نفسه لتجنب تسربها بين الضبط والاختبار.</li>
+<li>قارن الفهرسة اليدوية المعتادة بالفهرسة المدعومة بالأدوات، على أدلة وصلاحيات وصول متكافئة. بدّل ترتيب الطريقتين بين المراجعين للحد من أثر التعود. قِس مخرجات المسوّدة قبل الاعتماد والنسخة المعتمدة بعده.</li>
+<li>أدرج كتابًا عربيًا أصيلًا، وترجمة عربية، وطبعتين متقاربتين، وإصدارًا رقميًا، وحالة الناقد، ورسالة وكتابًا مقتبسًا منها، ومخطوطًا وصورته وطبعة محققة. أدرج حالة تعارض وحالة تعذر وصول لاختبار الإيقاف.</li>
+</ul></div></details>
+<details id="study-metrics"><summary>مقاييس الدقة والأدلة وزمن المراجعة</summary><div class="content">
+<div class="table-wrap"><table><thead><tr><th scope="col">المقياس</th><th scope="col">طريقة الحساب</th></tr></thead><tbody>
+<tr><td>دقة الحقول المدخلة</td><td>القيم الصحيحة وفق المرجع المحكَّم ÷ القيم المدخلة القابلة للتقييم. يبلّغ عن 050 و082 مستقلين.</td></tr>
+<tr><td>اكتمال الحقول اللازمة</td><td>الحقول المطلوبة المنطبقة التي استوفت شروطها ÷ جميع الحقول المطلوبة المنطبقة وفق المرجع المحكَّم.</td></tr>
+<tr><td>القيم بلا سند صالح</td><td>القيم التي لا يقوم دليلها أو يخص موردًا آخر ÷ القيم القابلة للتقييم. تُحسب في المسوّدة وبعد الاعتماد، مع إظهار العدد والمقام.</td></tr>
+<tr><td>معدل اكتشاف الأخطاء الحرجة</td><td>الحالات الحرجة التي كشفها الفحص أو أحالها إلى المراجع ÷ الحالات الحرجة المؤكدة في العينة. يُراجع أيضًا عدد الإحالات الخاطئة.</td></tr>
+<tr><td>عبء المفهرس</td><td>وسيط دقائق العمل البشري المباشر لكل تسجيلة، وعدد تعديلات المفهرس والإحالات وحالات الرجوع، مع قياس زمن الأداة منفصلاً.</td></tr>
+<tr><td>اتساق MARC وBIBFRAME</td><td>عناصر الوصف المشتركة التي حفظت معناها في الملفين ÷ عناصر المقابلة المعتمدة المنطبقة، مع تقرير بالتحويلات الناقصة أو المعروفة.</td></tr>
+</tbody></table></div>
+<p>تُعرض الأحجام الفعلية للعينات ونتائج المسارات والفروق. تُقاس تغطية المراجعة بنسبة الحقول الخاضعة للفحص، ويُحسب الصواب على حدة وفق المرجع المحكَّم.</p></div></details>
+<p class="links"><a href="#map">العودة إلى الخريطة</a><a href="#approval">ضوابط الاعتماد</a></p></section>
+<section id="example" aria-labelledby="example-title">
+<h2 id="example-title">آخر محطة | مثال تطبيقي من الاستلام إلى التسجيلة</h2>
+<p><strong>تنبيه الأمة وتنزيه الملة</strong> لمحمد حسين النائيني. نُفهرس الطبعة العربية <strong>المطبوعة سنة 2012</strong> مستعينين بصورة الناشر الرقمية. الملف الرقمي وسجل مزوّد الكتب الإلكترونية شاهدان للفحص، ولكل منهما علاقته بالمطبوع.</p>
+<p class="note"><strong>نتيجة التشغيل التوضيحي.</strong> تسجيلة MARC مرتبة بجميع الحقول التي أثبتها هذا المثال، مع مواضع الإكمال قبل اعتمادها مؤسسيًا. بيانات الكتاب من مصادر حقيقية. معرّف المسوّدة وتاريخ إنشائها محليان لهذا التدريب. لا يوجد توقيع اعتماد أو إجراء استيراد فعلي.</p>
+<p class="links"><a href="#example-inputs">الأدلة</a><a href="#example-steps">الخطوات الـ18</a><a href="#example-record">تسجيلة MARC</a><a href="#example-review">ما يراه المفهرس</a><a href="#example-bf">معاينة BIBFRAME</a></p>
+<details id="example-inputs"><summary>الأدلة التي بدأ بها الوكيل</summary><div class="content">
+<div class="table-wrap"><table><thead><tr><th scope="col">الشاهد</th><th scope="col">موضعه وما الذي يثبته</th></tr></thead><tbody>
+<tr><td><strong>د1</strong> · نسخة الناشر</td><td><a href="https://www.bibalex.org/Attachments/Publications/Files/201603281116003248_26.pdf#page=5">صفحة العنوان، صفحة PDF رقم 5</a> تثبت عنوان الكتاب والمؤلف والمترجم والمحقق وسنة 2012 والجهات الثلاث. <a href="https://www.bibalex.org/Attachments/Publications/Files/201603281116003248_26.pdf#page=6">ظهر صفحة العنوان، PDF رقم 6</a> يثبت ISBN وحقوق النشر 2012، ويعرض بيانًا سابقًا للنشر يحمل 2010، ورقم إيداع 9295/2012. <a href="https://www.bibalex.org/Attachments/Publications/Files/201603281116003248_26.pdf#page=7">المحتويات، PDF رقم 7</a> تدعم 505، و<a href="https://www.bibalex.org/Attachments/Publications/Files/201603281116003248_26.pdf#page=236">PDF رقم 236</a> يظهر صفحة مطبوعة تحمل الرقم 234. اختلاف عدّ صفحات PDF عن ترقيم الكتاب متوقع.</td></tr>
+<tr><td><strong>د2</strong> · سجل المطبوع</td><td>المكتبة الوطنية التونسية، السجل <bdi>6205358</bdi>. يطابق ISBN والسنة والسلسلة، ويعطي 234 صفحة و24 سم. يقدم تفاصيل وصْفية من سجله مع بعض الاختلاف في عرض النشر والمسؤولية. <a href="https://www.bibliotheque.nat.tn/BNTK/doc/SYRACUSE/6205358">فتح سجل المطبوع</a></td></tr>
+<tr><td><strong>د3</strong> · سجل تجسيد آخر</td><td>مكتبة جامعة الفيصل، السجل <bdi>606736</bdi>، نسخة إلكترونية. يعرض لغة الأصل وصيغة عنوانه، واسم المؤلف والأدوار، و<bdi>JC49</bdi> و<bdi>297.272</bdi>. يظهر الرقم في <bdi>020 |z</bdi>. في مسوّدة المطبوع هنا، أثبت الفحص الحسابي أن الرقم المطبوع نفسه غير صحيح، فحُفظ في <bdi>|z</bdi> أيضًا. <a href="https://libkoha.alfaisal.edu/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=606736">فتح MARC للتجسيد الإلكتروني</a></td></tr>
+<tr><td><strong>د4</strong> · الناشر ومرشح الأصل</td><td>يوثّق الناشر أصلًا فارسيًا ظهر سنة 1909، وتدعم قائمة منشوراته أماكن النشر والناشرين. يسند فهرس المكتبة الوطنية الإسرائيلية هوية عمل فارسي مرتبط، وتُراجع معه صيغة العنوان المفضل في د3. <a href="https://www.bibalex.org/ar/publication/index?page=2&amp;related=proj_246">وصف الناشر للكتاب</a> · <a href="https://www.bibalex.org/Attachments/Publications/Files/2013020711035732340_ANNUALREPORTArabic.pdf#page=81">قائمة منشورات الناشر</a> · <a href="https://www.nli.org.il/en/books/NNL_ALEPH990000112440205171/NLI">وصف تجسيد للأصل الفارسي</a></td></tr>
+<tr><td><strong>د5</strong> · الأدوات المعيارية</td><td>جدول LCC يفسر نطاق <bdi>JC49</bdi>، وصيغة الرأس <bdi>Islam and state</bdi> لها معرّف موثق في الربط الاستنادي. رقم ديوي وطبعة الجدول من شواهد د1 ود3. <a href="https://www.loc.gov/aba/publications/FreeLCC/LCC_J2025TEXT.pdf#page=407">جدول LCC</a> · <a href="https://catalogue.bnf.fr/ark:/12148/cb11955266k">الربط الاستنادي BnF–LCSH</a> · <a href="https://id.loc.gov/authorities/subjects/sh85068426.html">معرّف LCSH</a></td></tr>
+</tbody></table></div></div></details>
+<details id="example-steps"><summary>ما فعله الوكيل في الخطوات الثماني عشرة</summary><div class="content">
+<div class="table-wrap"><table><thead><tr><th scope="col">الخطوة</th><th scope="col">الإجراء والنتيجة</th><th scope="col">الشاهد أو القرار</th></tr></thead><tbody>
+<tr><td><a href="#step-01">01 · الاستلام</a></td><td>حدد العمل كتابًا عربيًا مترجمًا. أنشأ معرّف مسوّدة للمطبوع المفرد وربط به صورة الناشر الإلكترونية وسجل المطبوع.</td><td>د1، د2</td></tr>
+<tr><td><a href="#step-02">02 · قراءة الصفحات</a></td><td>قارن قراءة النص بصورة صفحة العنوان وظهرها. أعاد قراءة الأسماء المشوّهة في النص المستخرج وأبقى السنة 2010 مرتبطة ببيانات ما قبل النشر.</td><td>د1، PDF 5–6</td></tr>
+<tr><td><a href="#step-03">03 · مفاتيح البحث</a></td><td>طبّع الرقم المطبوع إلى <bdi>9789774521754</bdi>. كشف فحص ISBN-13 أن خانة التحقق المتوقعة هي <bdi>1</bdi> بينما المطبوع <bdi>4</bdi>. حفظ القيمة كما وردت في <bdi>020 |z</bdi>. استُخدم الرقم المطبوع قرينة بحث مع العنوان والمؤلف والسنة، ولم تُنشأ قيمة بديلة في <bdi>|a</bdi>.</td><td>د1، د2</td></tr>
+<tr><td><a href="#step-04">04 · استرجاع المرشحين</a></td><td>جمع سجل المطبوع التونسي ووصف الناشر وسجل الفيصل الإلكتروني ووصفًا للأصل الفارسي. فحص التكرار داخل Symphony يبقى بانتظار وصول فعلي.</td><td>د1 إلى د4</td></tr>
+<tr><td><a href="#step-05">05 · مطابقة التجسيد</a></td><td>قبل سجل تونس شاهدًا للمطبوع. حفظ سجل الفيصل بوصفه تجسيدًا آخر، وأبقى وصف الأصل لتوثيق العلاقة. امتنع عن نقل امتداد «مورد واحد على الإنترنت» ورابط مزوّد النسخة المرخصة إلى سجل المطبوع.</td><td>د1، د2، د3، د4</td></tr>
+<tr><td><a href="#step-06">06 · فصل الأدوار</a></td><td>أثبت النائيني مؤلفًا، وآل نجف الأول مترجمًا والآخر محققًا. أبقى دور كاتبة التقديم في طابور التحقق لأن بيان المسؤولية في المصدر الأول المفحوص يقتصر على الأدوار الثلاثة المثبتة.</td><td>د1، PDF 5؛ د2 ود3 للتقديم</td></tr>
+<tr><td><a href="#step-07">07 · ضبط الأسماء</a></td><td>استخدم للمؤلف ومساهميه الصيغ اللاتينية التي يدعمها السجل المقارن، وأبقى العرض العربي في بيان المسؤولية وربط الاسم العربي للمؤلف في 880. لم يثبت معرّفات LCNAF للأشخاص في المسوّدة.</td><td>د1، د3، د4</td></tr>
+<tr><td><a href="#step-08">08 · الأصل واللغة</a></td><td>ربط الترجمة بالأصل الفارسي، فاستخدم <bdi>240 |lArabic</bdi> و<bdi>041 1\ |aara|hper</bdi>. لغة متن التجسيد في 008 هي <bdi>ara</bdi>.</td><td>د3، د4</td></tr>
+<tr><td><a href="#step-09">09 · العنوان والمؤشرات</a></td><td>نقل 245 من صفحة العنوان. المؤشر الأول 1 مع المدخل الرئيس 100، والثاني 0 لأن أول كلمة «تنبيه». وضع العنوان الإنجليزي الظاهر في سجل الإلكتروني ضمن المرشحات التي تحتاج شاهدًا في المطبوع قبل نقله إلى 246.</td><td>د1، PDF 5؛ د3</td></tr>
+<tr><td><a href="#step-10">10 · النشر والطبعة</a></td><td>اعتمد سنة 2012 وصفحة العنوان وقائمة الناشر لإثبات النشر المشترك. سجّل حقوق النشر في 264 بوظيفة منفصلة. ظل 250 غائبًا لعدم ثبوت عبارة طبعة في الشواهد المفحوصة.</td><td>د1، PDF 5–6؛ د2، د4</td></tr>
+<tr><td><a href="#step-11">11 · الوصف والملاحظات</a></td><td>أثبت 234 صفحة و24 سم، ووسيطًا بلا جهاز وحاملًا مجلدًا، وملاحظة المراجع، ومحتويات مختارة، وملخصًا مبنيًا على وصف الناشر. نقل السلسلة في 490 دون تتبّع استنادي في هذه المسوّدة.</td><td>د1، PDF 6–7 و236؛ د2، د4</td></tr>
+<tr><td><a href="#step-12">12 · التحليل الموضوعي</a></td><td>اختار رأس <bdi>Islam and state</bdi> للموضوع المركزي. أثبت إيران في 043 لصلتها بالمحتوى، ومصر ولبنان في 044 لبلدي النشر. لم يكرر موضوعًا لمجرد ظهوره في فهرس آخر.</td><td>د1، د4، د5؛ قوائم أكواد MARC</td></tr>
+<tr><td><a href="#step-13">13 · LCC</a></td><td>أثبت <bdi>050 \4 |aJC49</bdi> بوصفه رقم الفئة المستند إلى جدول التصنيف وسجل التجسيد الآخر. بَقِي <bdi>|b</bdi> في طابور المراجعة حتى يثبت Cutter الأصل وتُفحص شروط <bdi>125</bdi> وسياسة الرف.</td><td>د3، د5؛ G 150 وF 177</td></tr>
+<tr><td><a href="#step-14">14 · ديوي</a></td><td>سجّل <bdi>297.272</bdi> الوارد في صفحة الناشر، وطبعة 23 الواردة في د3. وثّق أن الرقم منقول مدعوم من مصدرين ظاهرين، وأن مراجعة جدول WebDewey مباشرة لم تُجرَ في هذا المثال.</td><td>د1، PDF 6؛ د3</td></tr>
+<tr><td><a href="#step-15">15 · بناء التسجيلة</a></td><td>رتّب الحقول، وأعدّ LDR بمستوى أولي و008 من القيم الموثقة. أبقى 040 في حالة ناقصة إلى أن تُسجَّل وكالة الفهرسة الحقيقية، واشتق عرض BIBFRAME من البيانات نفسها.</td><td>مواصفة MARC وملف التطبيق</td></tr>
+<tr><td><a href="#step-16">16 · التحقق</a></td><td>يفحص المثال طول LDR و008 ومواضع المؤشرات وتسلسل الوسوم وISBN وربط 100 و880، وتطابق اللغة والسنة والشكل. يبقى التحقق من قاعدة الاستيراد الفعلية إجراءً مؤسسيًا.</td><td><a href="#example-record">التسجيلة</a> · <a href="#example-review">طابور المراجعة</a></td></tr>
+<tr><td><a href="#step-17">17 · عرض الاعتماد</a></td><td>يعرض فرق 2010/2012 وسبب الحسم، ويطلب قرارًا بشأن رمز الوكالة والتكرار المحلي ورقم المادة عندما تشترطه السياسة. لا يسجّل الوكيل اعتمادًا نيابة عن المفهرس.</td><td><a href="#example-review">معاينة ما يراه المفهرس</a></td></tr>
+<tr><td><a href="#step-18">18 · إخراج النسخة المناسبة</a></td><td>تُتاح مسوّدة تعليمية بصيغة UTF-8 وفاصل <bdi>|</bdi> داخل الإندكس. في النظام الفعلي تُولّد حزمة الإنتاج من الإصدار الموقّع بعد التحقق من الملف والصيغة وإعادة فتحه في بيئة الاختبار.</td><td><a href="#example-record">عرض مسوّدة MARC وتنزيلها</a></td></tr>
+</tbody></table></div></div></details>
+<details id="example-record" open><summary>التسجيلة المرتبة | MARC 21 MRK UTF-8</summary><div class="content">
+<p>مسوّدة للفحص. يحافظ العرض على صيغة <bdi>=TAG</bdi> والمؤشرين والفاصل <bdi>|</bdi>، وتمثل شرطة مائلة معكوسة <bdi>\</bdi> أي خانة فارغة في المؤشرات والحقول الثابتة. عند الاستيراد تُنشأ الصيغة التي يقبلها النظام من الإصدار المعتمد.</p>
+<div class="record-wrap" tabindex="0" role="region" aria-label="نص تسجيلة مارك قابل للتمرير"><pre class="example-code" dir="ltr" id="example-mrk">=LDR  00000nam a22000005i 4500
+=001  DEMO-BA-2012-01
+=008  261205s2012\\\\ua\||||\\b\\\\00|\0|ara\|
+=020  \\|z9789774521754
+=040  \\|bara|erda
+=041  1\|aara|hper
+=043  \\|aa-ir---
+=044  \\|aua|ale
+=050  \4|aJC49
+=082  04|a297.272|223
+=100  1\|6880-01|aGharawī al-Nāʼīnī, Muḥammad Ḥusayn,|d-1936 or 1937,|eauthor.
+=240  10|aTanbīh al-ummah va tanzīh al-millah.|lArabic
+=245  10|aتنبيه الأمة وتنزيه الملة /|cتأليف الشيخ محمد حسين النائيني ؛ تعريب عبد المحسن آل نجف ؛ تحقيق عبد الكريم آل نجف.
+=264  \1|aالقاهرة :|bدار الكتاب المصري ؛|aالإسكندرية :|bمكتبة الإسكندرية ؛|aبيروت :|bدار الكتاب اللبناني،|c2012.
+=264  \4|c©2012
+=300  \\|a234 صفحة ؛|c24 سم.
+=336  \\|atext|btxt|2rdacontent
+=337  \\|aunmediated|bn|2rdamedia
+=338  \\|avolume|bnc|2rdacarrier
+=490  0\|aفي الفكر النهضوي الإسلامي
+=500  \\|aصدر الأصل الفارسي لأول مرة سنة 1909 وفق بيان الناشر.
+=504  \\|aيشتمل على إرجاعات ببليوجرافية.
+=505  2\|aمقدمة المترجم -- مقدمة التحقيق -- مدخل إلى الكتاب.
+=520  \\|aيناقش الكتاب أسس الحكم الدستوري في الفكر السياسي الإسلامي، ويعرض نقد الاستبداد في سياق الحركة الدستورية في إيران.
+=546  \\|aالنص بالعربية، مترجم عن الفارسية.
+=588  0\|aاستند الوصف إلى صفحات النسخة التي أتاحتها مكتبة الإسكندرية إلكترونيًا وإلى سجل المطبوع في المكتبة الوطنية التونسية.
+=650  \0|aIslam and state.|0http://id.loc.gov/authorities/subjects/sh85068426
+=700  1\|aĀl Najaf, ʻAbd al-Muḥsin,|etranslator.
+=700  1\|aĀl Najaf, ʻAbd al-Karīm,|eeditor.
+=856  41|uhttps://www.bibalex.org/Attachments/Publications/Files/201603281116003248_26.pdf|yنسخة مكتبة الإسكندرية الإلكترونية
+=880  1\|6100-01/(3/r|aغروي النائيني، محمد حسين،|d-1936 or 1937,|eauthor.
+</pre></div>
+<p><button type="button" id="example-download" hidden>تنزيل المسوّدة بصيغة MRK</button></p>
+<p class="links"><a href="https://www.loc.gov/marc/bibliographic/">مواصفة MARC 21</a><a href="https://www.loc.gov/marc/bibliographic/bd020.html">ISBN الصحيح وغير الصحيح في 020</a><a href="https://www.loc.gov/marc/bibliographic/bd040.html">حقل الوكالة 040</a><a href="https://www.loc.gov/marc/bibliographic/bd856.html">الرابط 856 ووظيفته</a><a href="https://www.loc.gov/marc/countries/countries_code.html">أكواد بلدان النشر</a><a href="https://www.loc.gov/marc/geoareas/gacs_code.html">أكواد التغطية الجغرافية</a></p>
+</div></details>
+<details id="example-review"><summary>شاشة المفهرس | ما حُسم وما يحتاج قرارًا</summary><div class="content">
+<div class="table-wrap"><table><thead><tr><th scope="col">الحقل أو الفحص</th><th scope="col">ما يظهر للمراجع</th><th scope="col">التصرف المطلوب</th></tr></thead><tbody>
+<tr><td><bdi>264 / 008</bdi></td><td>2010 في الفهرسة أثناء النشر مقابل 2012 في صفحة العنوان وحقوق النشر وبيان الناشر.</td><td>التعارض مفسّر. اعتمدت المسوّدة 2012، وأبقت المصدر السابق في سجل الأدلة.</td></tr>
+<tr><td><bdi>020 / 300 / 856</bdi></td><td>المطبوع يحمل 9789774521754، وأخفق الرقم في فحص ISBN-13. وصف المطبوع 234 صفحة و24 سم. ملف الناشر هو النسخة الإلكترونية المتاحة. سجل الفيصل الإلكتروني تجسيد آخر وله حقول وصف ووصول خاصة به.</td><td>الرقم محفوظ كما ورد في <bdi>020 |z</bdi>، مع طلب إثبات من الناشر قبل إدخال أي رقم صالح في <bdi>|a</bdi>. رابط الناشر في <bdi>856 41</bdi> لإتاحة نسخة من المورد.</td></tr>
+<tr><td><bdi>050 / 082</bdi></td><td><bdi>JC49</bdi> مثبت للفئة. رقم المادة معلق إذا تطلّبه الملف. <bdi>297.272</bdi> منقول ومدعوم من كتاب الناشر، وطبعة ديوي 23 مثبتة من سجل المقارنة.</td><td>افحص الرف وCutter الأصل قبل إضافة <bdi>|b</bdi> أو <bdi>125</bdi>. راجع WebDewey إذا اشترطه ملف الاعتماد.</td></tr>
+<tr><td><bdi>003 / 005 / 040</bdi> والتكرار</td><td>تعيين وكالة الفهرسة ورمزها والتحقق من الفهرس المحلي لم يتمّا في هذا التدريب.</td><td>يُستكمل 040 من رمز الوكالة الحقيقي، ويعيّن النظام المستقبِل الحقول الإدارية حسب سياسته. المانع مفتوح قبل التصدير الإنتاجي.</td></tr>
+<tr><td><bdi>246 / 250 / 700 / 830</bdi></td><td>العنوان الإنجليزي وعبارة الطبعة ودور كاتبة التقديم ونقطة إتاحة السلسلة لها اشتراطات إضافية. المسوّدة تَعرض السلسلة في 490 وتثبت المترجم والمحقق في 700.</td><td>إضافة الحقول الاختيارية عند تحقق شروطها. تُحفظ أسباب الإغفال.</td></tr>
+<tr><td><bdi>006 / 007 / 502 / 561 / 563 / 776 / 977</bdi></td><td>هذه الحقول تتغير بتغير النوع أو الملف. 006 و007 يُعاد فحصهما عند وصف الإلكتروني حسب الملف. 502 عند وصف الرسالة الأصلية، و561 و563 للحيازة والتجليد عند ثبوتهما وانطباقهما، و776 حين يوجد سجل للصيغة الأخرى تنطبق عليه شروط الربط، و977 وفق تعريف محلي معتمد.</td><td>لا تُضاف إلى هذا المثال لمجرد توسيع قائمة الحقول. عند الحاجة اتبع <a href="#profiles">مسار نوع المورد</a>.</td></tr>
+</tbody></table></div>
+<p class="links"><a href="https://www.loc.gov/aba/publications/FreeCSM/G150.pdf#page=2">G 150 — Cutter للترجمات</a><a href="https://www.loc.gov/aba/publications/FreeCSM/F177.pdf">F 177 — تصنيف الترجمات</a><a href="#approval">ضوابط اعتماد الإصدار</a></p>
+</div></details>
+<details id="example-bf"><summary>المثال نفسه في BIBFRAME 2.0 | معاينة Turtle</summary><div class="content">
+<p>معاينة تعليمية لعناصر مختارة من المسوّدة نفسها. تفصل المحتوى العربي المترجم عن تجسيده المطبوع، وتبين كيف يبقى تصنيف الكونغرس مستقلًا عن ديوي، وكيف تنتقل حالة ISBN غير الصحيح إلى عقدة المعرّف. لا تتوفر بيانات نسخة مادية محددة لإنشاء <bdi>Item</bdi>.</p>
+<div class="record-wrap" tabindex="0" role="region" aria-label="معاينة BIBFRAME بصيغة Turtle"><pre class="example-code" dir="ltr" id="example-rdf">@prefix bf: &lt;http://id.loc.gov/ontologies/bibframe/&gt; .
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+
+_:arabic a bf:Work ;
+    bf:language &lt;http://id.loc.gov/vocabulary/languages/ara&gt; ;
+    bf:translationOf _:persian ;
+    bf:subject &lt;http://id.loc.gov/authorities/subjects/sh85068426&gt; ;
+    bf:contribution
+        [ a bf:Contribution ;
+          bf:agent [ a bf:Person ; rdfs:label &quot;Gharawī al-Nāʼīnī, Muḥammad Ḥusayn&quot; ] ;
+          bf:role &lt;http://id.loc.gov/vocabulary/relators/aut&gt; ],
+        [ a bf:Contribution ;
+          bf:agent [ a bf:Person ; rdfs:label &quot;Āl Najaf, ʻAbd al-Muḥsin&quot; ] ;
+          bf:role &lt;http://id.loc.gov/vocabulary/relators/trl&gt; ],
+        [ a bf:Contribution ;
+          bf:agent [ a bf:Person ; rdfs:label &quot;Āl Najaf, ʻAbd al-Karīm&quot; ] ;
+          bf:role &lt;http://id.loc.gov/vocabulary/relators/edt&gt; ] ;
+    bf:classification
+        [ a bf:ClassificationLcc ; bf:classificationPortion &quot;JC49&quot; ],
+        [ a bf:ClassificationDdc ; bf:classificationPortion &quot;297.272&quot; ;
+          bf:edition &quot;23&quot; ] .
+
+_:persian a bf:Work ;
+    bf:language &lt;http://id.loc.gov/vocabulary/languages/per&gt; ;
+    bf:title [ a bf:Title ;
+               bf:mainTitle &quot;Tanbīh al-ummah va tanzīh al-millah&quot; ] .
+
+_:print a bf:Instance ;
+    bf:instanceOf _:arabic ;
+    bf:title [ a bf:Title ; bf:mainTitle &quot;تنبيه الأمة وتنزيه الملة&quot;@ar ] ;
+    bf:identifiedBy [ a bf:Isbn ; rdf:value &quot;9789774521754&quot; ;
+                      bf:status [ a bf:Status ; rdfs:label &quot;incorrect&quot;@en ] ] ;
+    bf:carrier &lt;http://id.loc.gov/vocabulary/carriers/nc&gt; ;
+    bf:extent [ a bf:Extent ; rdfs:label &quot;234 صفحة&quot;@ar ] .
+</pre></div>
+<p class="links"><a href="https://www.loc.gov/bibframe/mtbf/">مقابلات مكتبة الكونغرس من MARC إلى BIBFRAME</a><a href="#map">العودة إلى خريطة الخطوات</a></p>
+</div></details>
+</section>
+
+</main><script>
+function openStep() {
+  const node = document.getElementById(location.hash.slice(1));
+  if (node && node.tagName === 'DETAILS') {
+    node.open = true;
+    let parent = node.parentElement.closest("details");
+    while (parent) {
+      parent.open = true;
+      parent = parent.parentElement.closest("details");
+    }
+    node.scrollIntoView({block:'start'});
+  }
+}
+window.addEventListener('hashchange', openStep);
+window.addEventListener('load', openStep);
+const formatOptions = document.querySelectorAll('input[name="output-format"]');
+function showFormats() {
+  const selected = document.querySelector('input[name="output-format"]:checked').value;
+  document.getElementById('format-marc').hidden = selected === 'bibframe';
+  document.getElementById('format-bf').hidden = selected === 'marc';
+}
+formatOptions.forEach(option => option.addEventListener('change', showFormats));
+showFormats();
+document.addEventListener('click', function(e){
+  const a = e.target.closest('a[href^="#"]');
+  if (a && a.hash === location.hash) openStep();
+});
+
+const exampleDownload = document.getElementById('example-download');
+if (typeof URL.createObjectURL === 'function') {
+  exampleDownload.hidden = false;
+  exampleDownload.addEventListener('click', function() {
+    const text = document.getElementById('example-mrk').textContent;
+    const file = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(file);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'Naini_2012_MARC21_Draft.mrk';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+}
+</script></body></html>
