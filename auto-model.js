@@ -85,7 +85,7 @@ const CatalogAutomation = (() => {
     if (hints.isbn && edition.isbns?.length && !isbn) contradictions.push('ISBN');
     if (edition.format === 'electronic') contradictions.push('التجسيد الإلكتروني');
     const eligible = !contradictions.length && edition.format === 'print' &&
-      ((isbn && title) || (title && creator && published && publisher));
+      ((isbn && (title || (hints.identifierFromInput && !photos.title?.length))) || (title && creator && published && publisher));
     return {...edition,eligible,contradictions,score:(isbn?8:0)+(title?5:0)+(creator?2:0)+(published?2:0)+(publisher?2:0)};
   }
 
@@ -122,8 +122,14 @@ const CatalogAutomation = (() => {
       }
       const explicit = fromPhoto.filter(item=>item.explicit && item.role!=='back' && item.value.length<=180 &&
         !/\uFFFD|[|]{2,}/u.test(item.value));
+      const isbnCandidate = hints.isbn ? ranked.find(item=>item.isbns?.includes(hints.isbn) && !item.contradictions.length) : null;
+      const keyedSuggestion = isbnCandidate && ['title','creator','subtitle','year','publisher','place','extent','language'].includes(field) && isbnCandidate[field] ?
+        {value:isbnCandidate[field],source:isbnCandidate.source,url:isbnCandidate.url} : null;
+      const supplied = field==='title' && hints.textFromInput ? {value:hints.textFromInput,source:'العنوان المدخل'} :
+        field==='isbn' && hints.identifierFromInput ? {value:hints.identifierFromInput,source:'ISBN المدخل'} : null;
+      if(supplied) choices.unshift(supplied);
       const provisional = !photoConflict && new Set(explicit.map(item=>key(item.value))).size===1 ? explicit[0] :
-        (field==='isbn' && hints.isbn ? fromPhoto.find(item=>item.value===hints.isbn) : null);
+        (field==='isbn' && hints.isbn ? fromPhoto.find(item=>item.value===hints.isbn) : null) || keyedSuggestion || supplied;
       return {field,label,choices,trusted,provisional,reason,required:required.includes(field)};
     });
     return {match,ranked,rows,sources};

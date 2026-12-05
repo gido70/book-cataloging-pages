@@ -2,7 +2,7 @@
 const byId = (id) => document.getElementById(id);
 const make = (tag,text) => { const node=document.createElement(tag); if (text !== undefined) node.textContent=text; return node; };
 const roles = {title:'صفحة العنوان', cover:'الغلاف الأمامي', verso:'ظهر صفحة العنوان', back:'الغلاف الخلفي'};
-const phases = ['intake','search','metadata','quality','exports'];
+const phases = ['intake','search','metadata','quality'];
 const headings = [
   'استلام الصور وتحديد النطاق','قراءة الصور وإسناد النص','إعداد مفاتيح البحث والهوية',
   'البحث وجمع التسجيلات المرشحة','مطابقة الطبعة والتجسيد','تحليل المسؤوليات والأدوار',
@@ -131,17 +131,14 @@ function updateIsbn(){
   say('isbn-status',message+' راجع الرقم وقرّر حفظه في 020 |z أو صحّح إدخاله من المصدر.');
 }
 function renderImage(role){
-  const {img,name,text,reading,transfer,line}=imageControls.get(role);
+  const {img,name,text,reading,inspection}=imageControls.get(role);
   const attached=attachments.get(role);
   img.hidden=!attached;
   if(attached) img.src=attached.url; else img.removeAttribute('src');
   const page=state.pages[role];
   name.textContent=attached?.file.name || (page?.fileName ? page.fileName+' · أعد اختيار الصورة لمعاينتها' : 'أضف صورة هذه الصفحة.');
   text.value=page?.text||'';
-  const lines=(page?.text||'').split(/\r?\n/u).map(Studio.clean).filter(Boolean);
-  const titleChoices=[...new Set(lines.flatMap((value,i)=>i+1<lines.length?[value,value+' '+lines[i+1]]:[value]))];
-  line.replaceChildren(...titleChoices.map(value=>make('option',value)));
-  transfer.hidden=true;
+  inspection.hidden=!text.value;
   reading.textContent=typeof page?.confidence==='number' ? 'تقدير القراءة '+Math.round(page.confidence)+'٪. راجع النص مع الصورة.' : '';
 }
 for(const [role,name] of Object.entries(roles)){
@@ -157,38 +154,11 @@ for(const [role,name] of Object.entries(roles)){
   const readLabel=make('label','النص المقروء من '+name);
   const area=make('textarea');area.rows=3;area.readOnly=true;readLabel.append(area);
   const reading=make('p');reading.className='muted';
-  const transfer=make('div');
-  const lineLabel=make('label','نص من الصورة'),line=make('select');
-  const fieldLabel=make('label','أضفه إلى'),field=make('select');
-  const catalogFields={title:'العنوان',subtitle:'بقية العنوان',creator:'المؤلف',responsibility:'بيان المسؤولية',edition:'الطبعة',publisher:'الناشر',place:'مكان النشر',year:'سنة النشر',extent:'الوصف المادي',isbn:'ISBN'};
-  for(const [key,label] of Object.entries(catalogFields)){
-    const option=make('option',label);option.value=key;field.append(option);
-  }
-  const useText=make('button','استخدم النص المحدد');useText.type='button';
-  lineLabel.append(line);fieldLabel.append(field);transfer.append(lineLabel,fieldLabel,useText);
-  useText.addEventListener('click',()=>{
-    if(busy||!line.value)return;
-    const key=field.value;
-    let value=line.value;
-    if(key==='isbn'||key==='year'){
-      const numbers=value.replace(/[٠-٩۰-۹]/gu,char=>String(char.charCodeAt(0)%16));
-      const found=key==='isbn'?Studio.printedIsbn(numbers):numbers.match(/(?<!\d)\d{4}(?!\d)/gu)||[];
-      if(found.length!==1)return say('ocr-status','اختر سطرًا يظهر فيه '+catalogFields[key]+' مرة واحدة.');
-      value=found[0];
-    }
-    const evidence={title:'evidenceTitle',subtitle:'evidenceTitle',creator:'evidenceNames',responsibility:'evidenceTitle',
-      edition:'evidencePublication',publisher:'evidencePublication',place:'evidencePublication',year:'evidencePublication',extent:'evidenceDescription',isbn:'isbnSource'}[key];
-    change(()=>{
-      state.metadata[key]=value;
-      state.metadata[evidence]='PAGE-'+role;
-      if(key==='isbn')state.metadata.isbnDecision='';
-    });
-    syncInputs();
-    say('ocr-status','أضيف '+catalogFields[key]+' من '+name+' إلى المسوّدة.');
-  });
-  card.append(make('h4',name),capture,camera,label,img,nameLine,readLabel,reading,transfer);
+  const inspection=make('details');inspection.className='photo-reading';inspection.hidden=true;
+  inspection.append(make('summary','النص المقروء'),readLabel,reading);
+  card.append(make('h4',name),capture,camera,label,img,nameLine,inspection);
   byId('image-grid').append(card);
-  imageControls.set(role,{img,name:nameLine,text:area,reading,file,camera,capture,transfer,line});
+  imageControls.set(role,{img,name:nameLine,text:area,reading,file,camera,capture,inspection});
   renderImage(role);
   function attachImage(event){
     const input=event.currentTarget;
@@ -236,8 +206,30 @@ async function openOcrWorker(engine){
 
 byId('run-ocr').addEventListener('click',async()=>{
   if (busy) return;
-  if (!attachments.size) return say('ocr-status','أضف صورة صفحة العنوان أو الغلاف أولًا.');
-  busy=true;byId('new-case').disabled=true;byId('run-ocr').disabled=true;
+  const query=byId('book-query').value.trim();
+  if (!attachments.size && !query) return say('ocr-status','أضف صورة أو أدخل العنوان أو رقم ISBN.');
+  const number=/^(?:ISBN(?:-1[03])?\s*[:：]?\s*)?([0-9٠-٩۰-۹Xx\s-]+)$/iu.exec(query);
+  const supplied=number ? number[1].replace(/[٠-٩۰-۹]/gu,char=>String(char.charCodeAt(0)%16)).replace(/[\s-]/gu,'') : '';
+  if (supplied && Studio.isbnCheck(supplied).status!=='valid' && !attachments.size) {
+    return say('ocr-status','تحقّق من رقم ISBN، أو استخدم عنوان الكتاب.');
+  }
+  const inputKey=supplied || CatalogAutomation.key(query);
+  const previousKey=state.automation?.inputKey;
+  if ((state.automation || state.metadata.title || state.metadata.isbn) &&
+    (previousKey!==inputKey || state.automation?.stale)) {
+    for (const [role,item] of attachments) {
+      if (item.processed && previousKey!==inputKey) {
+        URL.revokeObjectURL(item.url);attachments.delete(role);
+      }
+    }
+    state=fresh();
+    for (const [role,{file}] of attachments) state.pages[role]={fileName:file.name,text:'',origin:'image'};
+    byId('accept-warnings').checked=false;
+    byId('results').replaceChildren();
+    for (const role of imageControls.keys()) renderImage(role);
+    syncInputs();renderSources();renderEvidence();persist();
+  }
+  busy=true;byId('resume-record').disabled=true;byId('new-case').disabled=true;byId('run-ocr').disabled=true;
   for (const {file,capture} of imageControls.values()){file.disabled=true;capture.disabled=true;}
   for (const button of document.querySelectorAll('[data-phase],[data-next]'))button.disabled=true;
   const failures=[];
@@ -245,10 +237,12 @@ byId('run-ocr').addEventListener('click',async()=>{
   const started=performance.now();
   try {
     say('ocr-status','جارٍ تجهيز محرّك القراءة…');
-    if (!window.Tesseract?.createWorker) throw Error('تعذّر تحميل محرّك القراءة. حدّث الصفحة وأعد اختيار الصور.');
-    worker=await openOcrWorker(window.Tesseract);
+    if (attachments.size && window.Tesseract?.createWorker) {
+      try { worker=await openOcrWorker(window.Tesseract); } catch {}
+    }
     for (const [role,{file}] of attachments) {
       say('ocr-status','جارٍ قراءة '+roles[role]+'…');
+      if (!worker) { failures.push(roles[role]);continue; }
       try {
         const {data}=await worker.recognize(file,{}, {text:true,blocks:true});
         const text=data.text.trim();
@@ -257,19 +251,53 @@ byId('run-ocr').addEventListener('click',async()=>{
         renderImage(role);
       } catch { failures.push(roles[role]); }
     }
-    const hints=CatalogAutomation.photoHints(state.pages,Studio.isbnCheck,Studio.printedIsbn);
+    const currentPages=Object.fromEntries([...attachments.keys()].flatMap(role=>state.pages[role]?.text?[[role,state.pages[role]]]:[]));
+    const hints=CatalogAutomation.photoHints(currentPages,Studio.isbnCheck,Studio.printedIsbn);
+    if (supplied && Studio.isbnCheck(supplied).status==='valid') {
+      hints.identifierFromInput=supplied;hints.isbn=supplied;
+    }
+    if (query && !number) {
+      hints.titles=[query,...hints.titles.filter(title=>title!==query)].slice(0,3);
+      hints.textFromInput=query;
+    }
+    if (!hints.isbn && !hints.titles.length) {
+      const result=CatalogAutomation.draft(hints,[],[]);
+      result.engine='disconnected';result.inputKey=inputKey;result.seconds=Math.round((performance.now()-started)/1000);
+      beginDraft(result,failures);
+      say('ocr-status','تعذّرت قراءة عنوان أو ISBN من الصور.');
+      switchPhase('quality',true);
+      return;
+    }
     say('ocr-status','جارٍ البحث في الفهارس ومطابقة الطبعة…');
     const found=await AutoLookup.search(hints);
     const result=CatalogAutomation.draft(hints,found.editions,found.sources);
+    const evidence=[
+      ...Object.entries(currentPages).map(([role,page])=>({id:'PAGE-'+role,text:page.text.slice(0,3000),role,label:roles[role]})),
+      ...found.editions.map((edition,i)=>({id:'EDITION-'+i,text:JSON.stringify(edition).slice(0,3000),url:edition.url,label:edition.source})),
+    ];
+    const engine=await DraftEngine.propose(document.querySelector('meta[name="catalog-draft-endpoint"]')?.content,
+      evidence,found.editions,AbortSignal.timeout(18000));
+    result.engine=engine.status;result.inputKey=inputKey;
+    for (const proposal of engine.proposals) {
+      const row=result.rows.find(row=>row.field===proposal.field);
+      if (row && !row.trusted) {
+        row.choices.push(proposal);
+        row.provisional ||= proposal;
+        row.reason='اقتراح من محرك التسجيلة يحتاج مراجعة الشاهد.';
+      }
+    }
     result.seconds=Math.round((performance.now()-started)/1000);
     beginDraft(result,failures);
+    for(const item of attachments.values()) item.processed=true;
+    state.outputFormat=byId('record-format').value;persist();
+    showFormat(state.outputFormat==='bibframe'?'bibframe':'marc');
     say('ocr-status','أُعدت لوحة المراجعة في '+result.seconds+' ثانية.');
     switchPhase('quality',true);
   } catch(error) {
     say('ocr-status','تعذّر إكمال الفهرسة الآلية. الصور ما زالت متاحة. '+(error.message||''));
   } finally {
     if (worker) await worker.terminate().catch(()=>{});
-    busy=false;byId('new-case').disabled=false;byId('run-ocr').disabled=false;
+    busy=false;byId('resume-record').disabled=false;byId('new-case').disabled=false;byId('run-ocr').disabled=false;
     for (const {file,capture} of imageControls.values()){file.disabled=false;capture.disabled=false;}
     for (const button of document.querySelectorAll('[data-phase],[data-next]'))button.disabled=false;
   }
@@ -335,11 +363,18 @@ function refreshQuality(){
     const messages=[...report.errors.map(t=>[t,true]),...report.warnings.map(t=>[t,false])];
     byId('validation').replaceChildren(...(messages.length?messages:[['اجتازت المسوّدة الفحوص المضمّنة.',false]]).map(([t,bad])=>{const li=make('li',t);li.classList.toggle('bad',bad);return li;}));
     byId('preview').textContent=Studio.mrk(Studio.build(state));
+    byId('preview-bf').textContent=JSON.stringify(Studio.bibframe(state),null,2);
+    byId('draft-title').textContent=state.metadata.title || 'تسجيلة الكتاب';
     renderAutoReview();
   }
   byId('record-id').textContent=state.id+(approved()?' · معتمدة':' · مسوّدة');
   say('export-status',approved()?'التسجيلة معتمدة. اختر صيغة التنزيل.':'أكمل مراجعة الشواهد واعتمد المسوّدة قبل التصدير.');
-  document.querySelectorAll('[data-export]').forEach(button=>button.disabled=!approved());
+  document.querySelectorAll('[data-export]').forEach(button=>{
+    button.disabled=!approved();
+    const format=state.outputFormat || 'both';
+    button.hidden=['marc','bibframe'].includes(button.dataset.export) && format!=='both' && format!==button.dataset.export;
+  });
+  byId('resume-record').hidden=!state.automation;
 }
 document.addEventListener('input',event=>{
   if(!event.target.dataset.key)return;
@@ -380,7 +415,7 @@ byId('new-case').addEventListener('click',()=>{
   for(const {url} of attachments.values())URL.revokeObjectURL(url);
   attachments.clear();state=fresh();persist();syncInputs();
   for(const [role,control] of imageControls){control.file.value='';renderImage(role);}
-  byId('accept-warnings').checked=false;
+  byId('accept-warnings').checked=false;byId('book-query').value='';
   for(const id of ['ocr-status','search-status','approval-status'])say(id,'');
   renderSources();renderEvidence();switchPhase('intake');updateIsbn();
 });
@@ -514,8 +549,11 @@ function reviewField(row, decision) {
   const staff=CatalogAutomation.staffFields.includes(row.field);
   const classified=['lcc','ddc','subjects'].includes(row.field);
   const resolved=Boolean(value && ((decision && decision.value===value) || trusted || (staff && currentProfile()[row.field]===value)));
-  const card=make('section');card.className='review-field'+(!resolved?' review-alert':'');
-  const heading=make('h4',row.label);
+  const card=make(resolved?'section':'details');card.className='review-field'+(!resolved?' review-alert':'');
+  const heading=make(resolved?'h4':'summary',row.label);
+  if(!resolved && value){
+    const current=make('span',value);current.className='review-value';heading.append(current);
+  }
   card.append(heading);
   if (resolved) {
     card.append(make('p',value),makeEvidence(decision || row.trusted || {source:'إعدادات العمل المحفوظة'}));
@@ -535,7 +573,7 @@ function reviewField(row, decision) {
     const accept=make('button','استخدم هذه القيمة');accept.type='button';
     const badIsbn=row.field==='isbn' && Studio.isbnCheck(item.value).status!=='valid';
     if (badIsbn) accept.textContent='سجّل الرقم المطبوع غير الصحيح في 020 |z';
-    if (row.field==='isbn' && !item.role) accept.disabled=true;
+    if (row.field==='isbn' && !item.role && item.source!=='ISBN المدخل') accept.disabled=true;
     accept.addEventListener('click',()=>useReviewedValue(row.field,item.value,item,badIsbn));
     option.append(make('span',item.value),makeEvidence(item),accept);
     if(item.line && item.line!==item.value)option.append(make('small',item.line));
@@ -577,7 +615,9 @@ function renderAutoReview() {
   root.hidden=!automation;
   if (!automation) return;
   if(automation.stale){root.append(make('p','تغيّرت الصور. أعد الفهرسة قبل الاعتماد.'));return;}
-  root.append(make('p','زمن تجهيز المسوّدة لهذه المحاولة · '+automation.seconds+' ثانية'),matchPanel(automation));
+  const match=make('details');match.className='guidance';
+  match.append(make('summary',automation.match || automation.matchDecision?'شاهد مطابقة الطبعة':'مطابقة الطبعة تحتاج قرارًا'),matchPanel(automation));
+  root.append(match);
   const held=[],resolved=[];
   for (const row of automation.rows) {
     if (!row.reason && !row.trusted && !state.metadata[row.field]) continue;
@@ -586,10 +626,12 @@ function renderAutoReview() {
   }
   root.append(make('h3','الحقول التي تحتاج قرارًا · '+held.length),...held);
   if (resolved.length) {
-    const ready=make('details');ready.append(make('summary','البيانات المعبّأة والشواهد · '+resolved.length),...resolved);
+    const ready=make('details');ready.append(make('summary','البيانات المثبتة والشواهد · '+resolved.length),...resolved);
     root.append(ready);
   }
-  const status=make('details');status.append(make('summary','حالة القراءة والبحث'));
+  const status=make('details');status.append(make('summary','حالة القراءة والبحث'), make('p','مدة هذه المحاولة · '+automation.seconds+' ثانية'));
+  const profile={disconnected:'المسوّدة من قواعد القراءة والبحث. محرك التوليد غير موصول.',unavailable:'تعذّر الوصول إلى محرك التوليد. استُخدمت نتائج القراءة والبحث.',ready:'أضيفت اقتراحات محرك التوليد للمراجعة.'};
+  status.append(make('p',profile[automation.engine] || profile.disconnected));
   const sourceStatus={results:'استجاب بنتائج',empty:'استجاب دون نتائج',skipped:'لم يُشغّل لغياب مفتاح بحث',failed:'تعذّر الاتصال'};
   for (const source of automation.sources) {
     status.append(make('p',source.name+' · '+sourceStatus[source.status]));
@@ -599,8 +641,17 @@ function renderAutoReview() {
   root.append(status);
 }
 
-byId('workflow-list').append(...headings.map((title,i)=>{
-  const li=make('li'),number=make('bdi',String(i+1).padStart(2,'0'));
-  li.append(number,make('span',title));return li;
-}));
+function showFormat(format){
+  const isMarc=format==='marc';
+  byId('record-marc').hidden=!isMarc;
+  byId('record-bf').hidden=isMarc;
+  byId('record-marc-tab').setAttribute('aria-pressed',String(isMarc));
+  byId('record-bf-tab').setAttribute('aria-pressed',String(!isMarc));
+}
+byId('record-marc-tab').addEventListener('click',()=>showFormat('marc'));
+byId('record-bf-tab').addEventListener('click',()=>showFormat('bibframe'));
+byId('book-query').addEventListener('keydown',event=>{if(event.key==='Enter')byId('run-ocr').click();});
+byId('resume-record').addEventListener('click',()=>{
+  showFormat(state.outputFormat==='bibframe'?'bibframe':'marc');switchPhase('quality',true);
+});
 renderEvidence();syncInputs();renderSources();updateIsbn();switchPhase('intake');

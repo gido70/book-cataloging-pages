@@ -47,3 +47,23 @@ input::file-selector-button{font:inherit}
 .auto-review summary{font-weight:bold}
 .auto-review button{min-height:2.6rem}
 .auto-review>details .review-field{margin-top:.5rem}
+
+/* مسوّدة واحدة للمراجعة والتصدير */
+.studio{margin:1.8rem 0 2.4rem}
+.intake-sheet,.record-sheet{max-width:66rem;margin-inline:auto}
+.intake-sheet h1,.record-sheet h1{font-size:clamp(1.85rem,5vw,3rem);line-height:1.25;margin:0 0 .35rem}
+.intake-keys{margin-bottom:1.15rem}
+.intake-sheet .image-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.intake-sheet .image-card{gap:.3rem}
+.intake-sheet .image-card img{height:7rem}
+.intake-sheet .image-card input{font-size:.85rem}
+.intake-sheet .image-card h4,.intake-sheet .image-card label{margin:0}
+.record-sheet pre{max-height:17rem;min-height:5rem}
+.record-sheet [aria-pressed="true"]{background:var(--green);border-color:var(--green);color:white}
+.record-sheet .auto-review{margin-top:1.2rem}
+.review-field.review-alert{padding:.45rem .7rem}
+.review-field.review-alert>summary{color:#89291e;cursor:pointer}
+.review-field.review-alert>summary .review-value{color:var(--ink);margin-inline-start:.55rem;font-weight:400}
+.review-field.review-alert[open]{padding-bottom:.8rem}
+@media(max-width:760px){.intake-sheet .image-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.intake-sheet .image-grid{grid-template-columns:1fr}}
